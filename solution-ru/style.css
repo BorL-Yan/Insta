@@ -1,0 +1,495 @@
+/* =========================================================
+   «Чампа» — готовое решение итоговой работы
+   Цвета:
+     #1e293b — тёмный (текст, footer)
+     #f97316 — оранжевый (кнопки, иконки)
+     #ea580c — тёмно-оранжевый (hover кнопки)
+     #64748b — серый текст
+     #f8fafc — светлый фон
+   ========================================================= */
+
+/* ---------- Общее ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Noto Sans", sans-serif;
+  color: #1e293b;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Содержимое по центру, максимальная ширина 1200px */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Одна и та же кнопка используется в header и в hero */
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  background-color: #f97316;
+  color: white;
+  border: 2px solid #f97316;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background-color: #ea580c;
+  border-color: #ea580c;
+  transform: translateY(-3px);
+}
+
+/* Общие заголовки разделов */
+.section-title {
+  text-align: center;
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: #64748b;
+  font-size: 18px;
+  margin-bottom: 50px;
+}
+
+/* ---------- 1. Header ---------- */
+.header {
+  background-color: white;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+  /* БОНУС: меню прилипает к верху при прокрутке */
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav {
+  height: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.logo i {
+  color: #f97316;
+}
+
+.menu {
+  display: flex;
+  gap: 36px;
+}
+
+.menu a {
+  color: #1e293b;
+  font-weight: 600;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: 0.3s;
+}
+
+.menu a:hover {
+  color: #f97316;
+  border-bottom-color: #f97316;
+}
+
+/* ---------- 2. Hero ---------- */
+.hero {
+  height: 560px;
+  background-image: url("images/hero.svg");
+  background-size: cover;
+  background-position: center;
+  color: white;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.hero-label {
+  background-color: rgba(255, 255, 255, 0.15);
+  padding: 6px 20px;
+  border-radius: 20px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: 60px;
+  line-height: 1.2;
+}
+
+.hero h1 span {
+  color: #fb923c;
+}
+
+.hero-text {
+  max-width: 620px;
+  font-size: 20px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.btn-outline {
+  background-color: transparent;
+  border-color: white;
+}
+
+.btn-outline:hover {
+  background-color: white;
+  border-color: white;
+  color: #1e293b;
+}
+
+/* ---------- 3. Преимущества ---------- */
+.features {
+  background-color: #f8fafc;
+  padding: 80px 0;
+}
+
+.features-list {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.feature {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background-color: white;
+  padding: 36px 24px;
+  border-radius: 16px;
+}
+
+.feature-icon {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background-color: #ffedd5;
+  color: #f97316;
+  font-size: 32px;
+  margin-bottom: 20px;
+  transition: 0.3s;
+}
+
+/* Когда курсор на карточке, меняется круг с иконкой */
+.feature:hover .feature-icon {
+  background-color: #f97316;
+  color: white;
+  transform: scale(1.1);
+}
+
+.feature h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.feature p {
+  color: #64748b;
+}
+
+/* ---------- 4. Туры ---------- */
+.tours {
+  padding: 80px 0;
+}
+
+.tours-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.card {
+  position: relative; /* БОНУС: родитель для .badge */
+  background-color: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.15);
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 24px;
+}
+
+.card h3 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.card-info {
+  display: flex;
+  gap: 20px;
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.card-info i {
+  color: #f97316;
+  margin-right: 4px;
+}
+
+.card-text {
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 18px;
+}
+
+.price {
+  font-size: 22px;
+  font-weight: 700;
+  color: #f97316;
+}
+
+.card-btn {
+  padding: 8px 18px;
+  border: 2px solid #1e293b;
+  border-radius: 20px;
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.card-btn:hover {
+  background-color: #1e293b;
+  color: white;
+}
+
+/* БОНУС: метка в левом верхнем углу карточки */
+.badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background-color: #f97316;
+  color: white;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* ---------- 5. Галерея ---------- */
+.gallery {
+  background-color: #f8fafc;
+  padding: 80px 0;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: 220px 220px;
+  gap: 20px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+  transition: 0.3s;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.04);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+}
+
+/* Большое фото занимает 2 колонки и 2 строки */
+.gallery-grid .big {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* ---------- 6. Footer ---------- */
+.footer {
+  background-color: #1e293b;
+  color: #cbd5e1;
+  padding-top: 70px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 50px;
+}
+
+.footer .logo {
+  color: white;
+}
+
+.footer-text {
+  margin: 16px 0 24px;
+  max-width: 380px;
+}
+
+.footer h4 {
+  color: white;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.social {
+  display: flex;
+  gap: 12px;
+}
+
+.social a {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background-color: #334155;
+  color: white;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.social a:hover {
+  background-color: #f97316;
+  transform: translateY(-4px);
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-links a {
+  color: #cbd5e1;
+  transition: 0.3s;
+}
+
+.footer-links a:hover {
+  color: #f97316;
+}
+
+.contacts li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.contacts i {
+  color: #f97316;
+  width: 18px;
+}
+
+.copyright {
+  text-align: center;
+  font-size: 14px;
+  color: #94a3b8;
+  border-top: 1px solid #334155;
+  margin-top: 60px;
+  padding: 24px 0;
+}
+
+/* ---------- БОНУС: планшет и телефон ---------- */
+@media (max-width: 900px) {
+  .menu {
+    display: none;
+  }
+
+  .features-list {
+    flex-wrap: wrap;
+  }
+
+  .feature {
+    flex: 1 1 40%;
+  }
+
+  .tours-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: 180px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .section-title {
+    font-size: 30px;
+  }
+
+  .hero-buttons,
+  .features-list {
+    flex-direction: column;
+  }
+
+  .tours-grid {
+    grid-template-columns: 1fr;
+  }
+}

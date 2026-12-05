@@ -1,7 +1,8 @@
 """Generate the flat-style SVG illustrations used by the exam page.
 
 Usage:  python3 tools/generate_images.py
-Writes the same files into final-exam/images and solution/images.
+Writes the same files into the images folder of final-exam, final-exam-ru,
+solution and solution-ru.
 Only the standard library is needed.
 """
 import math
@@ -9,7 +10,7 @@ import os
 import random
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT_DIRS = [os.path.join(ROOT, "final-exam", "images"), os.path.join(ROOT, "solution", "images")]
+OUT_DIRS = [os.path.join(ROOT, d, "images") for d in ("final-exam", "final-exam-ru", "solution", "solution-ru")]
 
 
 # ---------------------------------------------------------------- helpers
@@ -221,11 +222,14 @@ class Scene:
         self.rect(x - s * 0.018, dy - dh * 0.8, s * 0.036, dh * 0.55, dark)
 
 
-def save(name, scene):
+def save(name, scene, mirror=False):
+    body = "\n".join(scene.body)
+    if mirror:  # flip the whole picture left to right
+        body = f'<g transform="translate({scene.w},0) scale(-1,1)">\n{body}\n</g>'
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {scene.w} {scene.h}" '
         f'width="{scene.w}" height="{scene.h}" preserveAspectRatio="xMidYMid slice">\n'
-        f'<defs>{"".join(scene.defs)}</defs>\n' + "\n".join(scene.body) + "\n</svg>\n"
+        f'<defs>{"".join(scene.defs)}</defs>\n' + body + "\n</svg>\n"
     )
     for d in OUT_DIRS:
         os.makedirs(d, exist_ok=True)
@@ -257,7 +261,8 @@ def hero():
         s.pine(x, 772, h, "#15142a", trunk="#15142a")
     # darkening layer so that white text is readable
     s.rect(0, 0, 1600, 800, s.linear([(0, "#0f172a", 0.55), (0.6, "#0f172a", 0.35), (1, "#0f172a", 0.55)]))
-    save("hero.svg", s)
+    # mirrored: big Masis on the right and small Sis on the left, as seen from Armenia
+    save("hero.svg", s, mirror=True)
 
 
 def garni():

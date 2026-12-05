@@ -1,18 +1,38 @@
-// Renders the mockup images in final-exam/design from the reference solution.
+// Renders the mockup images (design/) from the reference solution.
 //
-//   node tools/make_design.js
+//   node tools/make_design.js hy   → solution    → final-exam/design
+//   node tools/make_design.js ru   → solution-ru → final-exam-ru/design
 //
 // Needs Playwright with Chromium. If the Font Awesome CDN is not reachable,
 // set FA_DIR to an unpacked @fortawesome/fontawesome-free package folder
 // (the one that holds css/ and webfonts/); if Google Fonts is not reachable,
-// set FONT_DIR to a folder with NotoSansArmenian-400.ttf, -600.ttf, -700.ttf.
+// set FONT_DIR to a folder with the font files, e.g. NotoSansArmenian-400.ttf,
+// -600.ttf, -700.ttf (NotoSans-400.ttf ... for ru).
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const PAGE = 'file://' + path.join(ROOT, 'solution', 'index.html');
-const OUT = path.join(ROOT, 'final-exam', 'design');
+const LANGS = {
+  hy: {
+    solution: 'solution', out: 'final-exam', font: 'Noto Sans Armenian', fontFile: 'NotoSansArmenian', testChar: 'Ա',
+    sheetTitle: 'Hover վիճակներ՝ «սովորական» և «մկնիկը վրան է»', normal: 'Սովորական',
+    titles: ['Մենյուի հղում', 'Կոճակ', 'Եզրագծով կոճակ (hero)', 'Առավելության քարտ', 'Տուրի քարտ',
+      '«Մանրամասն» կոճակ', 'Պատկերասրահի նկար', 'Սոցցանցերի կոճակ', 'Footer-ի հղում'],
+  },
+  ru: {
+    solution: 'solution-ru', out: 'final-exam-ru', font: 'Noto Sans', fontFile: 'NotoSans', testChar: 'Ж',
+    sheetTitle: 'Состояния hover: «обычное» и «курсор наведён»', normal: 'Обычное',
+    titles: ['Ссылка меню', 'Кнопка', 'Кнопка с рамкой (hero)', 'Карточка преимущества', 'Карточка тура',
+      'Кнопка «Подробнее»', 'Фото галереи', 'Кнопка соцсети', 'Ссылка в footer'],
+  },
+};
+const LANG = process.argv[2] || 'hy';
+const CFG = LANGS[LANG];
+if (!CFG) throw new Error('language must be hy or ru');
+const FONT_LINK = `https://fonts.googleapis.com/css2?family=${CFG.font.replace(/ /g, '+')}:wght@400;600;700&display=swap`;
+const PAGE = 'file://' + path.join(ROOT, CFG.solution, 'index.html');
+const OUT = path.join(ROOT, CFG.out, 'design');
 const TMP = fs.mkdtempSync(path.join(require('os').tmpdir(), 'design-'));
 
 async function setupRoutes(page) {
@@ -24,8 +44,8 @@ async function setupRoutes(page) {
   }
   if (process.env.FONT_DIR) {
     await page.route('https://fonts.googleapis.com/**', (route) => {
-      const css = [400, 600, 700].map((w) => `@font-face{font-family:'Noto Sans Armenian';font-weight:${w};` +
-        `src:url(https://fonts.gstatic.com/local/NotoSansArmenian-${w}.ttf) format('truetype');}`).join('');
+      const css = [400, 600, 700].map((w) => `@font-face{font-family:'${CFG.font}';font-weight:${w};` +
+        `src:url(https://fonts.gstatic.com/local/${CFG.fontFile}-${w}.ttf) format('truetype');}`).join('');
       route.fulfill({ contentType: 'text/css', body: css });
     });
     await page.route('https://fonts.gstatic.com/local/**', (route) => {
@@ -38,11 +58,11 @@ async function preparePage(page) {
   await setupRoutes(page);
   await page.goto(PAGE, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
-  const ok = await page.evaluate(() => [
-    document.fonts.check('700 16px "Noto Sans Armenian"', 'Ա'),
+  const ok = await page.evaluate((cfg) => [
+    document.fonts.check(`700 16px "${cfg.font}"`, cfg.testChar),
     document.fonts.check('900 16px "Font Awesome 6 Free"', ''),
-  ]);
-  if (!ok[0] || !ok[1]) console.warn('WARNING: fonts not loaded (Armenian, Font Awesome):', ok);
+  ], CFG);
+  if (!ok[0] || !ok[1]) console.warn('WARNING: fonts not loaded (text font, Font Awesome):', ok);
 }
 
 async function desktop(browser) {
@@ -127,15 +147,15 @@ async function hovers(browser) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await preparePage(page);
   const shots = [
-    ['Մենյուի հղում', '.menu', '.menu li:nth-child(2) a', 12],
-    ['Կոճակ', '.header .btn', '.header .btn', 12],
-    ['Եզրագծով կոճակ (hero)', '.btn-outline', '.btn-outline', 12],
-    ['Առավելության քարտ', '.feature', '.feature', 14],
-    ['Տուրի քարտ', '.card', '.card', 18],
-    ['«Մանրամասն» կոճակ', '.card-btn', '.card-btn', 10],
-    ['Պատկերասրահի նկար', '.gallery-grid img:nth-child(2)', '.gallery-grid img:nth-child(2)', 18],
-    ['Սոցցանցերի կոճակ', '.social', '.social a:nth-child(2)', 12],
-    ['Footer-ի հղում', '.footer-links', '.footer-links li:nth-child(2) a', 12],
+    [CFG.titles[0], '.menu', '.menu li:nth-child(2) a', 12],
+    [CFG.titles[1], '.header .btn', '.header .btn', 12],
+    [CFG.titles[2], '.btn-outline', '.btn-outline', 12],
+    [CFG.titles[3], '.feature', '.feature', 14],
+    [CFG.titles[4], '.card', '.card', 18],
+    [CFG.titles[5], '.card-btn', '.card-btn', 10],
+    [CFG.titles[6], '.gallery-grid img:nth-child(2)', '.gallery-grid img:nth-child(2)', 18],
+    [CFG.titles[7], '.social', '.social a:nth-child(2)', 12],
+    [CFG.titles[8], '.footer-links', '.footer-links li:nth-child(2) a', 12],
   ];
   const rows = [];
   for (let i = 0; i < shots.length; i++) {
@@ -160,8 +180,8 @@ async function hovers(browser) {
 
   const sheet = path.join(TMP, 'sheet.html');
   const html = `<!DOCTYPE html><html><head><meta charset="UTF-8">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;700&display=swap" rel="stylesheet"><style>
-    body { margin: 0; padding: 30px; background: #e2e8f0; font-family: "Noto Sans Armenian", sans-serif; color: #1e293b; }
+    <link href="${FONT_LINK}" rel="stylesheet"><style>
+    body { margin: 0; padding: 30px; background: #e2e8f0; font-family: "${CFG.font}", sans-serif; color: #1e293b; }
     h1 { margin: 0 0 20px; font-size: 26px; }
     .row { display: grid; grid-template-columns: 220px 1fr 1fr; gap: 20px; align-items: center;
            background: white; border-radius: 12px; padding: 16px 20px; margin-bottom: 14px; }
@@ -170,9 +190,9 @@ async function hovers(browser) {
     .tag { font-size: 13px; font-weight: 700; padding: 1px 10px; border-radius: 10px; background: #e2e8f0; }
     .tag.h { background: #f97316; color: white; }
     img { max-width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; }
-  </style></head><body><h1>Hover վիճակներ՝ «սովորական» և «մկնիկը վրան է»</h1>` +
+  </style></head><body><h1>${CFG.sheetTitle}</h1>` +
     rows.map((r) => `<div class="row"><b>${r.title}</b>
-      <div class="cell"><span class="tag">Սովորական</span><img src="file://${r.normal}" style="width:${Math.min(r.width, 470)}px"></div>
+      <div class="cell"><span class="tag">${CFG.normal}</span><img src="file://${r.normal}" style="width:${Math.min(r.width, 470)}px"></div>
       <div class="cell"><span class="tag h">:hover</span><img src="file://${r.hover}" style="width:${Math.min(r.width, 470)}px"></div></div>`).join('') +
     `</body></html>`;
   fs.writeFileSync(sheet, html);

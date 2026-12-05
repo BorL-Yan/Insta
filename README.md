@@ -4,23 +4,36 @@
 
 Աշխատանքը ստուգում է դասընթացի հիմնական թեմաները՝ **Flexbox** (`flex-direction`, `justify-content`, `align-items`, `gap`), **Grid** (սյունակներ, տողեր, `span`) և **`:hover`** (`transition`, `transform`)։ Կան նաև նախորդ դասերի թեմաներ՝ տուփի մոդելը, ֆոնային նկարը, `border-radius`, `box-shadow`, Font Awesome իկոնկաները։ `position`-ը միայն բոնուսային առաջադրանքներում է։
 
+Կա երկու տարբերակ՝ **հայերեն** և **ռուսերեն**։ Ռուսերեն տարբերակում ռուսերեն է ամեն ինչ՝ առաջադրանքը, կայքի տեքստերը, մակետները և լուծումը (կայքի անունը՝ «Чампа», տառատեսակը՝ Noto Sans)։ Էջի կառուցվածքը, class-երը, CSS-ը և միավորները նույնն են։
+
 ![Մակետ](final-exam/design/sections/2-hero.png)
+
+## Ներբեռնել
+
+| Արխիվ | Ինչ կա | Ում համար |
+|---|---|---|
+| [**final-exam-hy.zip**](downloads/final-exam-hy.zip) | Ուսանողի փաթեթը՝ հայերեն | Ուսանողներին |
+| [**final-exam-ru.zip**](downloads/final-exam-ru.zip) | Ուսանողի փաթեթը՝ ռուսերեն | Ուսանողներին |
+| [**teacher-full.zip**](downloads/teacher-full.zip) | Ամեն ինչ՝ այս README-ն, երկու փաթեթը և երկու լուծումը | Միայն դասավանդողին |
+
+GitHub-ում բացեք արխիվը և սեղմեք **Download raw file** (⬇) կոճակը։ Ամբողջ ճյուղը կարելի է ներբեռնել նաև **Code → Download ZIP** կոճակով։
 
 ## Թղթապանակներ
 
 | Թղթապանակ | Ինչ կա | Ում համար |
 |---|---|---|
-| [`final-exam/`](final-exam/) | Առաջադրանքը ([`task.html`](final-exam/task.html)), տեքստերը ([`texts.txt`](final-exam/texts.txt)), 12 նկար, մակետի նկարներ ([`design/`](final-exam/design/)) | **Ուսանողներին** |
-| [`solution/`](solution/) | Պատրաստի լուծումը՝ [`index.html`](solution/index.html) և [`style.css`](solution/style.css) | Միայն դասավանդողին |
-| [`tools/`](tools/) | Նկարներ և մակետներ ստեղծող սցենարներ | Միայն եթե փոխում եք առաջադրանքը |
+| [`final-exam/`](final-exam/) · [`final-exam-ru/`](final-exam-ru/) | Առաջադրանքը (`task.html`), տեքստերը (`texts.txt`), 12 նկար, մակետի նկարներ (`design/`) | **Ուսանողներին** |
+| [`solution/`](solution/) · [`solution-ru/`](solution-ru/) | Պատրաստի լուծումը՝ `index.html` և `style.css` | Միայն դասավանդողին |
+| [`downloads/`](downloads/) | Պատրաստի zip արխիվները | Ներբեռնելու համար |
+| [`tools/`](tools/) | Նկարներ, մակետներ և արխիվներ ստեղծող սցենարներ | Միայն եթե փոխում եք առաջադրանքը |
 
 ## Ինչպես անցկացնել
 
 1. **Նախօրոք** բացեք `final-exam/task.html`-ը դասարանի համակարգչում։ Ստուգեք, որ տառատեսակը և իկոնկաները բեռնվում են (պետք է ինտերնետ՝ `fonts.googleapis.com` և `cdnjs.cloudflare.com`)։ Եթե ինտերնետ չկա, առաջադրանքում արդեն գրված է, որ իկոնկաների փոխարեն կարելի է դնել էմոջի։
-2. Տվեք ուսանողներին միայն `final-exam` թղթապանակը (zip)։ `solution`-ը մի՛ տվեք։
+2. Տվեք ուսանողներին միայն `final-exam-hy.zip` կամ `final-exam-ru.zip` արխիվը։ Լուծումը մի՛ տվեք։
 3. Ուսանողները բացում են `task.html`-ը բրաուզերում և նույն թղթապանակում ստեղծում են `index.html` և `style.css`։
 4. Ժամանակը՝ 2 ժամ։ Ավարտին ուսանողները zip են անում թղթապանակը՝ `Ազգանուն_Անուն.zip`։
-5. Ստուգելիս բացեք ուսանողի `index.html`-ը և `solution/index.html`-ը կողք կողքի, 1280px լայնությամբ պատուհանում, և լրացրեք ստորև աղյուսակը։ DevTools-ում (F12 → Elements → Styles) հեշտ է տեսնել, թե ինչ հատկություններ են օգտագործվել։
+5. Ստուգելիս բացեք ուսանողի `index.html`-ը և `solution/index.html`-ը (կամ `solution-ru/index.html`-ը) կողք կողքի, 1280px լայնությամբ պատուհանում, և լրացրեք ստորև աղյուսակը։ DevTools-ում (F12 → Elements → Styles) հեշտ է տեսնել, թե ինչ հատկություններ են օգտագործվել։
 
 **Ուժեղ խմբի համար** կարող եք `task.html`-ից հանել «Հուշում՝ էջի սխեման» բաժինը և `design/scheme.png`-ը, ինչպես նաև յուրաքանչյուր բաժնի պարտադիր հատկությունների ցուցակը (նարնջագույն `code` պիտակները)։
 
@@ -137,13 +150,15 @@
 
 ## Ինչպես փոխել առաջադրանքը
 
-Կարող եք փոխել տեքստերը, գույները կամ չափերը `solution/`-ում, այնուհետև ստեղծել նոր մակետներ.
+Կարող եք փոխել տեքստերը, գույները կամ չափերը `solution/`-ում (կամ `solution-ru/`-ում), այնուհետև ստեղծել նոր մակետներ և արխիվներ.
 
 ```bash
-python3 tools/generate_images.py   # նկարները → final-exam/images և solution/images
-node tools/make_design.js          # մակետները → final-exam/design (պետք է Node.js + Playwright)
+python3 tools/generate_images.py   # նկարները → բոլոր images/ թղթապանակները
+node tools/make_design.js hy       # մակետները → final-exam/design (պետք է Node.js + Playwright)
+node tools/make_design.js ru       # մակետները → final-exam-ru/design
+python3 tools/make_zips.py         # արխիվները → downloads/
 ```
 
-Եթե փոխել եք տեքստերը, թարմացրեք նաև `final-exam/texts.txt`-ը, իսկ եթե փոխել եք չափերը կամ գույները՝ `final-exam/task.html`-ի «Ոճի ուղեցույց» բաժինը։
+Եթե փոխել եք տեքստերը, թարմացրեք նաև `texts.txt`-ը, իսկ եթե փոխել եք չափերը կամ գույները՝ `task.html`-ի «Ոճի ուղեցույց» բաժինը։
 
 Բոլոր նկարները ստեղծված են այս սցենարով (SVG), ուստի կարելի է ազատ օգտագործել։

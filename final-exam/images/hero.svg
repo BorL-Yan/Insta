@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" width="1600" height="800" preserveAspectRatio="xMidYMid slice">
 <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a4a"/><stop offset="0.45" stop-color="#5b4f85"/><stop offset="0.78" stop-color="#d9826b"/><stop offset="1" stop-color="#f3b884"/></linearGradient><radialGradient id="r2"><stop offset="0" stop-color="#ffb37a" stop-opacity="0.55"/><stop offset="1" stop-color="#ffb37a" stop-opacity="0"/></radialGradient><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f172a" stop-opacity="0.55"/><stop offset="0.6" stop-color="#0f172a" stop-opacity="0.35"/><stop offset="1" stop-color="#0f172a" stop-opacity="0.55"/></linearGradient></defs>
+<g transform="translate(1600,0) scale(-1,1)">
 <rect x="0" y="0" width="1600" height="800" fill="url(#g1)"/>
 <circle cx="215" cy="220.3" r="0.8" fill="#ffffff" opacity="0.55"/>
 <circle cx="792.7" cy="116.9" r="1.5" fill="#ffffff" opacity="0.87"/>
@@ -106,4 +107,5 @@
 <polygon points="1560,715.8 1539.8,756.2 1580.2,756.2" fill="#15142a"/>
 <polygon points="1560,732.4 1534.1,767.7 1585.9,767.7" fill="#15142a"/>
 <rect x="0" y="0" width="1600" height="800" fill="url(#g3)"/>
+</g>
 </svg>
