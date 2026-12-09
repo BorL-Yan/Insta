@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Итоговая работа № 2 · HTML + CSS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Noto Sans", sans-serif; color: #1f2937; background: #f1f5f9; line-height: 1.6; font-size: 16px; }
+    .page { max-width: 980px; margin: 0 auto; padding: 40px 24px 60px; }
+    h1 { font-size: 34px; line-height: 1.25; margin: 6px 0 12px; }
+    h2 { font-size: 24px; margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
+    h3 { font-size: 18px; margin: 18px 0 8px; }
+    p + p { margin-top: 8px; }
+    a { color: #15803d; }
+    code, .mono { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: 14px; }
+    code { background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 4px; padding: 0 5px; }
+    ul.list { padding-left: 22px; }
+    ul.list li { margin: 4px 0; }
+
+    .top { background: #1f2937; color: white; border-radius: 16px; padding: 32px 36px; }
+    .kicker { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #86efac; font-weight: 700; }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .meta span { background: rgba(255, 255, 255, 0.12); border-radius: 20px; padding: 4px 14px; font-size: 14px; }
+
+    .box { background: white; border-radius: 16px; padding: 28px 32px; margin-top: 22px; }
+    .num { width: 36px; height: 36px; flex-shrink: 0; display: flex; justify-content: center; align-items: center;
+           border-radius: 50%; background: #16a34a; color: white; font-size: 17px; }
+    .pts { margin-left: auto; font-size: 14px; font-weight: 700; background: #dcfce7; color: #15803d; padding: 2px 12px; border-radius: 12px; white-space: nowrap; }
+
+    .shot { display: block; width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; margin: 6px 0 4px; }
+    .caption { font-size: 13px; color: #64748b; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .chips code { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+    .hover { margin-top: 14px; background: #f8fafc; border-left: 4px solid #16a34a; border-radius: 6px; padding: 10px 14px; }
+    .hint { margin-top: 12px; font-size: 15px; color: #475569; }
+    .hint::before { content: "Подсказка: "; font-weight: 700; color: #1e293b; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 15px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    th { background: #f8fafc; font-size: 14px; }
+    td.r, th.r { text-align: right; white-space: nowrap; }
+    td.mono { white-space: nowrap; }
+    .sw { display: inline-block; width: 18px; height: 18px; border-radius: 4px; border: 1px solid #cbd5e1; vertical-align: -3px; margin-right: 8px; }
+
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    pre { background: #1f2937; color: #e2e8f0; border-radius: 10px; padding: 14px 18px; font-size: 14px; overflow-x: auto; line-height: 1.5; }
+    .check li { list-style: none; margin: 6px 0; }
+    .check li::before { content: "☐"; margin-right: 10px; color: #16a34a; font-size: 18px; }
+    .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px; }
+    .rules > div { border-radius: 10px; padding: 14px 18px; }
+    .ok { background: #f0fdf4; border: 1px solid #bbf7d0; }
+    .no { background: #fef2f2; border: 1px solid #fecaca; }
+
+    @media (max-width: 700px) { .grid2, .rules { grid-template-columns: 1fr; } }
+    @media print {
+      body { background: white; font-size: 13px; }
+      .page { padding: 0; max-width: none; }
+      .box { padding: 16px 0; margin-top: 10px; break-inside: avoid; }
+      .box.long { break-inside: auto; }
+      .top { color: #1f2937; background: white; border: 2px solid #1f2937; }
+      .meta span { border: 1px solid #94a3b8; }
+      .no-print { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <p class="kicker">HTML + CSS · Итоговая работа № 2</p>
+    <h1>Главная страница сайта фруктового магазина «Айги»</h1>
+    <p>Сверстайте одностраничный сайт по макету. Работа проверяет Flexbox, Grid и эффекты <code style="color:#1f2937">:hover</code>.</p>
+    <div class="meta">
+      <span>⏱ Время: 2 часа</span>
+      <span>🎯 Максимум: 100 баллов</span>
+      <span>⭐ Бонус: +10 баллов</span>
+      <span>Имя, фамилия: ______________________</span>
+    </div>
+  </header>
+
+  <!-- ============ ВВЕДЕНИЕ ============ -->
+  <section class="box">
+    <h2>Что нужно сделать</h2>
+    <p>Создайте файлы <b>index.html</b> и <b>style.css</b> в этой папке и сверстайте страницу так, чтобы она была максимально похожа на макет <b>design/desktop.png</b>.
+       Точность до пикселя не нужна, но расположение блоков, цвета, размеры и hover-эффекты должны совпадать.</p>
+
+    <div class="grid2" style="margin-top:16px">
+      <div>
+        <h3>Что дано</h3>
+<pre>final-exam/
+├─ task.html     ← это задание
+├─ texts.txt     ← все тексты страницы
+├─ images/       ← 8 картинок (.svg)
+└─ design/
+   ├─ desktop.png  ← макет
+   ├─ hover.png    ← состояния hover
+   ├─ scheme.png   ← где flex, где grid
+   └─ mobile.png   ← для бонуса</pre>
+      </div>
+      <div>
+        <h3>Что нужно создать</h3>
+<pre>final-exam/
+├─ <b style="color:#86efac">index.html</b>
+├─ <b style="color:#86efac">style.css</b>
+├─ texts.txt
+├─ images/
+└─ design/</pre>
+        <p class="hint">Не набирайте тексты вручную — копируйте их из <b>texts.txt</b>. Там же классы иконок и названия картинок.</p>
+      </div>
+    </div>
+
+    <h3>Макет</h3>
+    <div class="no-print">
+      <a href="design/desktop.png" target="_blank"><img class="shot" src="design/desktop.png" alt="Макет страницы"></a>
+      <p class="caption">Нажмите на картинку, чтобы открыть её в полном размере (ширина 1280px).</p>
+    </div>
+    <p class="caption">Весь макет — <b>design/desktop.png</b>, картинка каждого раздела — ниже.</p>
+  </section>
+
+  <!-- ============ ПРАВИЛА ============ -->
+  <section class="box">
+    <h2>Общие требования</h2>
+    <ul class="list">
+      <li>HTML и CSS — в разных файлах. <code>style.css</code> подключён через <code>&lt;link&gt;</code>, атрибут <code>style=""</code> не используется.</li>
+      <li>Теги: <code>header</code>, <code>section</code>, <code>footer</code>, <code>h1</code>–<code>h3</code>, <code>ul/li</code>, <code>a</code>, <code>img</code>. На странице только один <code>h1</code>.</li>
+      <li>Оформление — через классы. У всех картинок есть <code>alt</code>.</li>
+      <li>Раскладка — только через <b>flex</b> и <b>grid</b> (не float, не table).</li>
+      <li>Содержимое по центру страницы, максимальная ширина <b>1200px</b>:
+        <code>.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }</code></li>
+      <li>В начале CSS: <code>* { margin: 0; padding: 0; box-sizing: border-box; }</code></li>
+      <li>Ссылки меню ведут к разделам: <code>#home</code>, <code>#products</code>, <code>#gardens</code>, <code>#contacts</code>.</li>
+    </ul>
+    <div class="rules">
+      <div class="ok"><b>Можно</b><br>Презентации и шпаргалки курса, DevTools (F12), texts.txt.</div>
+      <div class="no"><b>Нельзя</b><br>Копировать готовый код из интернета или у ИИ, пользоваться помощью соседа.</div>
+    </div>
+  </section>
+
+  <!-- ============ СТИЛЬ ============ -->
+  <section class="box">
+    <h2>Гид по стилю</h2>
+    <div class="grid2">
+      <div>
+        <h3>Цвета</h3>
+        <table>
+          <tr><td><span class="sw" style="background:#1f2937"></span><span class="mono">#1f2937</span></td><td>текст, фон footer</td></tr>
+          <tr><td><span class="sw" style="background:#16a34a"></span><span class="mono">#16a34a</span></td><td>кнопки, иконки, цены</td></tr>
+          <tr><td><span class="sw" style="background:#15803d"></span><span class="mono">#15803d</span></td><td>hover кнопки, текст метки</td></tr>
+          <tr><td><span class="sw" style="background:#6b7280"></span><span class="mono">#6b7280</span></td><td>серый текст</td></tr>
+          <tr><td><span class="sw" style="background:#f0fdf4"></span><span class="mono">#f0fdf4</span></td><td>фон hero и «Наши сады»</td></tr>
+          <tr><td><span class="sw" style="background:#dcfce7"></span><span class="mono">#dcfce7</span></td><td>метка, кнопка корзины</td></tr>
+          <tr><td><span class="sw" style="background:#e5e7eb"></span><span class="mono">#e5e7eb</span></td><td>рамка карточки</td></tr>
+          <tr><td><span class="sw" style="background:#374151"></span><span class="mono">#374151</span></td><td>кнопка соцсети</td></tr>
+          <tr><td><span class="sw" style="background:#d1d5db"></span><span class="mono">#d1d5db</span></td><td>текст footer</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3>Размеры</h3>
+        <table>
+          <tr><td>Высота header</td><td class="r">80px</td></tr>
+          <tr><td>Padding hero (сверху/снизу) · ширина картинки</td><td class="r">60px · 500px</td></tr>
+          <tr><td>Padding раздела (сверху/снизу)</td><td class="r">80px</td></tr>
+          <tr><td>h1 · заголовок раздела (h2)</td><td class="r">56px · 40px</td></tr>
+          <tr><td>Скругление карточек · внутренний padding</td><td class="r">16px · 16px</td></tr>
+          <tr><td>Скругление кнопок</td><td class="r">30px</td></tr>
+          <tr><td>Высота картинки фрукта</td><td class="r">200px</td></tr>
+          <tr><td>Строки блока садов</td><td class="r">200px 200px</td></tr>
+          <tr><td>gap: карточки · сады</td><td class="r">24px · 20px</td></tr>
+          <tr><td>Круглые кнопки (корзина, соцсети)</td><td class="r">44px</td></tr>
+        </table>
+        <h3>Шрифт и иконки</h3>
+        <p><b>Noto Sans</b> (Google Fonts) и <b>Font Awesome 6</b>: обе ссылки <code>&lt;link&gt;</code> есть в texts.txt. Поставьте их в <code>head</code> перед <code>style.css</code>.</p>
+        <p class="hint">Если в классе нет интернета, вместо иконок поставьте эмодзи (🌱 📍 🛒 📞 ✉). Баллы за это не снижаются.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 1. HEADER ============ -->
+  <section class="box">
+    <h2><span class="num">1</span> Header <span class="pts">12 баллов</span></h2>
+    <img class="shot" src="design/sections/1-header.png" alt="Header">
+    <ul class="list">
+      <li>В одну строку: слева логотип (иконка + «Айги»), справа меню (4 ссылки).</li>
+      <li>Высота 80px, белый фон, снизу лёгкая тень (<code>box-shadow</code>).</li>
+      <li>Меню — через <code>ul/li</code>, без маркеров и подчёркивания. Между ссылками 36px.</li>
+    </ul>
+    <div class="chips"><code>display: flex</code><code>justify-content: space-between</code><code>align-items: center</code><code>gap</code><code>list-style: none</code><code>text-decoration: none</code></div>
+    <div class="hover"><b>Hover.</b> Ссылка меню становится зелёной (<code>#16a34a</code>).</div>
+  </section>
+
+  <!-- ============ 2. HERO ============ -->
+  <section class="box">
+    <h2><span class="num">2</span> Hero — главный блок <span class="pts">18 баллов</span></h2>
+    <img class="shot" src="design/sections/2-hero.png" alt="Hero">
+    <ul class="list">
+      <li>Светло-зелёный фон (<code>#f0fdf4</code>), сверху и снизу по 60px.</li>
+      <li>Две части в одну строку: <b>слева текст</b>, <b>справа картинка</b> (<code>images/hero.svg</code>, ширина 500px). Обе части по центру по вертикали.</li>
+      <li>Текстовая часть — не шире 520px: метка (светло-зелёный фон, скруглённая), h1 56px в две строки (вторая строка — зелёная, через <code>&lt;span&gt;</code>), серый текст и кнопка «Заказать» со стрелкой. Они стоят друг под другом, по левому краю, на расстоянии 20px.</li>
+    </ul>
+    <div class="chips"><code>display: flex</code><code>justify-content: space-between</code><code>align-items: center</code><code>gap</code><code>max-width</code><code>flex-direction: column</code><code>align-items: flex-start</code><code>&lt;br&gt;</code></div>
+    <div class="hover"><b>Hover.</b> Кнопка темнеет (<code>#15803d</code>) и поднимается на 3px (<code>transform: translateY(-3px)</code>).</div>
+    <p class="hint">Положите метку, заголовок, текст и кнопку в один <code>&lt;div&gt;</code>. Тогда у flex-контейнера будет всего два ребёнка: текстовый блок и картинка. А сам текстовый блок может быть flex с направлением <code>column</code>: <code>align-items: flex-start</code> не даёт метке и кнопке растянуться на всю ширину.</p>
+  </section>
+
+  <!-- ============ 3. PRODUCTS ============ -->
+  <section class="box">
+    <h2><span class="num">3</span> Фрукты <span class="pts">22 балла</span></h2>
+    <img class="shot" src="design/sections/3-products.png" alt="Фрукты">
+    <ul class="list">
+      <li>Заголовок и подзаголовок по центру.</li>
+      <li>4 карточки в одну строку — <b>4 равные колонки</b>, между карточками 24px.</li>
+      <li>Карточка: белый фон, рамка 1px (<code>#e5e7eb</code>), скруглённые углы, внутренний отступ 16px. Картинка высотой 200px, не растягивается, скругление 12px.</li>
+      <li>Под названием — область (серый текст 14px, зелёная иконка).</li>
+      <li>Внизу карточки: цена слева, круглая кнопка корзины справа (44×44px, иконка ровно по центру).</li>
+    </ul>
+    <div class="chips"><code>display: grid</code><code>grid-template-columns: repeat(4, 1fr)</code><code>gap</code><code>object-fit: cover</code><code>display: flex</code><code>justify-content: space-between</code><code>align-items: center</code><code>border-radius: 50%</code></div>
+    <div class="hover"><b>Hover.</b> Карточка поднимается на 8px (<code>translateY(-8px)</code>) и получает тень. Кнопка корзины становится зелёной, иконка — белой, а сама кнопка немного увеличивается (<code>scale(1.1)</code>).</div>
+    <p class="hint">Чтобы поставить иконку в центр круглой кнопки, сделайте саму кнопку flex: <code>justify-content: center; align-items: center</code>.</p>
+  </section>
+
+  <!-- ============ 4. GARDENS ============ -->
+  <section class="box">
+    <h2><span class="num">4</span> Наши сады <span class="pts">16 баллов</span></h2>
+    <img class="shot" src="design/sections/4-gardens.png" alt="Наши сады">
+    <ul class="list">
+      <li>Светло-зелёный фон (<code>#f0fdf4</code>). Заголовок и подзаголовок по центру.</li>
+      <li>Сетка: <b>2 колонки</b>, первая в два раза шире второй. <b>2 строки</b> по 200px, gap 20px.</li>
+      <li>Первая картинка большая: занимает <b>2 строки</b>. Две другие — справа, друг под другом.</li>
+      <li>Картинки заполняют свою ячейку (<code>width: 100%; height: 100%</code>) и не растягиваются. Скругление 16px.</li>
+    </ul>
+    <div class="chips"><code>display: grid</code><code>grid-template-columns: 2fr 1fr</code><code>grid-template-rows: 200px 200px</code><code>grid-row: span 2</code><code>object-fit: cover</code></div>
+    <div class="hover"><b>Hover.</b> Картинка немного увеличивается (<code>scale(1.04)</code>) и получает тень.</div>
+  </section>
+
+  <!-- ============ 5. FOOTER ============ -->
+  <section class="box">
+    <h2><span class="num">5</span> Footer <span class="pts">12 баллов</span></h2>
+    <img class="shot" src="design/sections/5-footer.png" alt="Footer">
+    <ul class="list">
+      <li>Тёмный фон (<code>#1f2937</code>), сверху и снизу по 40px.</li>
+      <li>Три части в одну строку, по центру по вертикали: слева логотип (белый) и под ним copyright, в середине телефон и e-mail с иконками, справа 3 круглые кнопки соцсетей (44×44px).</li>
+    </ul>
+    <div class="chips"><code>display: flex</code><code>justify-content: space-between</code><code>align-items: center</code><code>gap</code><code>border-radius: 50%</code></div>
+    <div class="hover"><b>Hover.</b> Кнопка соцсети становится зелёной и поднимается на 4px.</div>
+    <p class="hint">Кнопка соцсети сделана так же, как кнопка корзины: этот CSS можно использовать повторно.</p>
+  </section>
+
+  <!-- ============ HOVER ============ -->
+  <section class="box">
+    <h2><span class="num">★</span> Hover и transition <span class="pts">10 баллов</span></h2>
+    <p>На странице должно быть <b>6 hover-эффектов</b>: все они показаны в <b>design/hover.png</b>. Все изменения должны быть плавными: <code>transition: 0.3s</code>.</p>
+    <p class="hint"><code>transition</code> пишем в основном селекторе (<code>.btn</code>), а не в <code>.btn:hover</code>, иначе анимация будет работать только в одну сторону.</p>
+    <a href="design/hover.png" target="_blank"><img class="shot" src="design/hover.png" alt="Состояния hover" style="margin-top:14px"></a>
+  </section>
+
+  <!-- ============ SCHEME ============ -->
+  <section class="box">
+    <h2>Подсказка: схема страницы</h2>
+    <p>Розовые рамки — это <b>flex</b>, синие — <b>grid</b>. Посмотрите, если не знаете, с чего начать.</p>
+    <a href="design/scheme.png" target="_blank"><img class="shot" src="design/scheme.png" alt="Схема flex и grid"></a>
+  </section>
+
+  <!-- ============ BONUS ============ -->
+  <section class="box">
+    <h2>Бонусные задания <span class="pts">+10 баллов</span></h2>
+    <table>
+      <tr><td>Header прилипает к верху при прокрутке: <code>position: sticky; top: 0; z-index: 10</code></td><td class="r">+3</td></tr>
+      <tr><td>Метка «Хит» в левом верхнем углу картинки абрикоса: карточке <code>position: relative</code>, метке <code>position: absolute</code></td><td class="r">+3</td></tr>
+      <tr><td>Страница на телефоне (<b>design/mobile.png</b>) через <code>@media</code>: меню скрыто, hero — друг под другом, карточки и сады — в одну колонку, footer — друг под другом и по центру</td><td class="r">+4</td></tr>
+    </table>
+  </section>
+
+  <!-- ============ PLAN ============ -->
+  <section class="box">
+    <div class="grid2">
+      <div>
+        <h2>План по времени</h2>
+        <table>
+          <tr><td class="mono">0:00–0:10</td><td>Прочитать задание, создать файлы, написать каркас HTML</td></tr>
+          <tr><td class="mono">0:10–0:25</td><td>Header</td></tr>
+          <tr><td class="mono">0:25–0:50</td><td>Hero</td></tr>
+          <tr><td class="mono">0:50–1:20</td><td>Фрукты</td></tr>
+          <tr><td class="mono">1:20–1:40</td><td>Наши сады</td></tr>
+          <tr><td class="mono">1:40–1:55</td><td>Footer</td></tr>
+          <tr><td class="mono">1:55–2:00</td><td>Проверка, бонусы</td></tr>
+        </table>
+        <p class="hint">Если что-то не получается больше 10 минут, переходите к следующему разделу и вернитесь в конце.</p>
+      </div>
+      <div>
+        <h2>Баллы</h2>
+        <table>
+          <tr><td>Структура HTML и правила</td><td class="r">10</td></tr>
+          <tr><td>1. Header</td><td class="r">12</td></tr>
+          <tr><td>2. Hero</td><td class="r">18</td></tr>
+          <tr><td>3. Фрукты</td><td class="r">22</td></tr>
+          <tr><td>4. Наши сады</td><td class="r">16</td></tr>
+          <tr><td>5. Footer</td><td class="r">12</td></tr>
+          <tr><td>Hover и transition</td><td class="r">10</td></tr>
+          <tr><th>Итого</th><th class="r">100 (+10)</th></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHECKLIST ============ -->
+  <section class="box">
+    <h2>Проверьте перед сдачей</h2>
+    <ul class="check">
+      <li>Файлы сохранены (Ctrl + S), страница обновлена в браузере (F5).</li>
+      <li><code>index.html</code> и <code>style.css</code> лежат рядом с папкой <code>images</code>.</li>
+      <li>Все картинки и иконки видны (нет значка «битой картинки»).</li>
+      <li>Ссылки меню ведут к нужным разделам.</li>
+      <li>Все 6 hover-эффектов работают и плавные.</li>
+      <li>Страница похожа на макет на экране шириной 1280px.</li>
+    </ul>
+  </section>
+
+</div>
+</body>
+</html>

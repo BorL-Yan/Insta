@@ -1,7 +1,7 @@
-// Renders the mockup images (design/) from the reference solution.
+// Renders the mockup images (design/) of an exam from its reference solution.
 //
-//   node tools/make_design.js hy   → solution    → final-exam/design
-//   node tools/make_design.js ru   → solution-ru → final-exam-ru/design
+//   node tools/make_design.js 1 hy   → exam-1/solution    → exam-1/final-exam/design
+//   node tools/make_design.js 2 ru   → exam-2/solution-ru → exam-2/final-exam-ru/design
 //
 // Needs Playwright with Chromium. If the Font Awesome CDN is not reachable,
 // set FA_DIR to an unpacked @fortawesome/fontawesome-free package folder
@@ -13,26 +13,90 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
+const FLEX = '#db2777';
+const GRID = '#2563eb';
+
 const LANGS = {
   hy: {
     solution: 'solution', out: 'final-exam', font: 'Noto Sans Armenian', fontFile: 'NotoSansArmenian', testChar: 'Ա',
     sheetTitle: 'Hover վիճակներ՝ «սովորական» և «մկնիկը վրան է»', normal: 'Սովորական',
-    titles: ['Մենյուի հղում', 'Կոճակ', 'Եզրագծով կոճակ (hero)', 'Առավելության քարտ', 'Տուրի քարտ',
-      '«Մանրամասն» կոճակ', 'Պատկերասրահի նկար', 'Սոցցանցերի կոճակ', 'Footer-ի հղում'],
   },
   ru: {
     solution: 'solution-ru', out: 'final-exam-ru', font: 'Noto Sans', fontFile: 'NotoSans', testChar: 'Ж',
     sheetTitle: 'Состояния hover: «обычное» и «курсор наведён»', normal: 'Обычное',
-    titles: ['Ссылка меню', 'Кнопка', 'Кнопка с рамкой (hero)', 'Карточка преимущества', 'Карточка тура',
-      'Кнопка «Подробнее»', 'Фото галереи', 'Кнопка соцсети', 'Ссылка в footer'],
   },
 };
-const LANG = process.argv[2] || 'hy';
+
+// sections: class names, one picture each, in page order.
+// scheme:   [selector, label, FLEX|GRID, label place: tl tr bl tc above below].
+// hovers:   [selector of the area to show, selector to hover, padding, {hy, ru} title].
+const EXAMS = {
+  1: {
+    accent: '#f97316',
+    sections: ['header', 'hero', 'features', 'tours', 'gallery', 'footer'],
+    scheme: [
+      ['.nav', 'flex · justify-content: space-between · align-items: center', FLEX, 'tl'],
+      ['.menu', 'flex · gap', FLEX, 'below'],
+      ['.hero', 'flex · flex-direction: column · justify-content: center · align-items: center', FLEX, 'tl'],
+      ['.hero-buttons', 'flex · gap', FLEX, 'below'],
+      ['.features-list', 'flex · justify-content: space-between · gap', FLEX, 'above'],
+      ['.feature', 'flex · column · align-items: center', FLEX, 'bl'],
+      ['.tours-grid', 'grid · grid-template-columns: repeat(3, 1fr) · gap', GRID, 'above'],
+      ['.card-info', 'flex · gap', FLEX, 'tr'],
+      ['.card-footer', 'flex · space-between · align-items: center', FLEX, 'tc'],
+      ['.gallery-grid', 'grid · repeat(4, 1fr) · grid-template-rows: 220px 220px', GRID, 'above'],
+      ['.gallery-grid .big', 'grid-column: span 2 · grid-row: span 2', GRID, 'tl'],
+      ['.footer-grid', 'grid · grid-template-columns: 2fr 1fr 1fr', GRID, 'above'],
+      ['.social', 'flex · gap', FLEX, 'below'],
+      ['.footer-links', 'flex · column', FLEX, 'tr'],
+      ['.contacts li:last-child', 'flex · align-items: center', FLEX, 'below'],
+    ],
+    hovers: [
+      ['.menu', '.menu li:nth-child(2) a', 12, { hy: 'Մենյուի հղում', ru: 'Ссылка меню' }],
+      ['.header .btn', '.header .btn', 12, { hy: 'Կոճակ', ru: 'Кнопка' }],
+      ['.btn-outline', '.btn-outline', 12, { hy: 'Եզրագծով կոճակ (hero)', ru: 'Кнопка с рамкой (hero)' }],
+      ['.feature', '.feature', 14, { hy: 'Առավելության քարտ', ru: 'Карточка преимущества' }],
+      ['.card', '.card', 18, { hy: 'Տուրի քարտ', ru: 'Карточка тура' }],
+      ['.card-btn', '.card-btn', 10, { hy: '«Մանրամասն» կոճակ', ru: 'Кнопка «Подробнее»' }],
+      ['.gallery-grid img:nth-child(2)', '.gallery-grid img:nth-child(2)', 18, { hy: 'Պատկերասրահի նկար', ru: 'Фото галереи' }],
+      ['.social', '.social a:nth-child(2)', 12, { hy: 'Սոցցանցերի կոճակ', ru: 'Кнопка соцсети' }],
+      ['.footer-links', '.footer-links li:nth-child(2) a', 12, { hy: 'Footer-ի հղում', ru: 'Ссылка в footer' }],
+    ],
+  },
+  2: {
+    accent: '#16a34a',
+    sections: ['header', 'hero', 'products', 'gardens', 'footer'],
+    scheme: [
+      ['.nav', 'flex · justify-content: space-between · align-items: center', FLEX, 'tl'],
+      ['.menu', 'flex · gap', FLEX, 'below'],
+      ['.hero-inner', 'flex · justify-content: space-between · align-items: center · gap', FLEX, 'tl'],
+      ['.hero-text', 'flex · flex-direction: column · align-items: flex-start · gap', FLEX, 'below'],
+      ['.products-grid', 'grid · grid-template-columns: repeat(4, 1fr) · gap', GRID, 'above'],
+      ['.card-footer', 'flex · space-between · center', FLEX, 'below'],
+      ['.gardens-grid', 'grid · grid-template-columns: 2fr 1fr · grid-template-rows: 200px 200px', GRID, 'above'],
+      ['.gardens-grid .big', 'grid-row: span 2', GRID, 'tl'],
+      ['.footer-inner', 'flex · justify-content: space-between · align-items: center', FLEX, 'above'],
+      ['.social', 'flex · gap', FLEX, 'below'],
+    ],
+    hovers: [
+      ['.menu', '.menu li:nth-child(2) a', 12, { hy: 'Մենյուի հղում', ru: 'Ссылка меню' }],
+      ['.hero .btn', '.hero .btn', 12, { hy: 'Կոճակ', ru: 'Кнопка' }],
+      ['.card', '.card', 18, { hy: 'Մրգի քարտ', ru: 'Карточка фрукта' }],
+      ['.card:nth-child(2) .add-btn', '.card:nth-child(2) .add-btn', 14, { hy: 'Զամբյուղի կոճակ', ru: 'Кнопка корзины' }],
+      ['.gardens-grid img:nth-child(2)', '.gardens-grid img:nth-child(2)', 18, { hy: 'Այգու նկար', ru: 'Фото сада' }],
+      ['.social', '.social a:nth-child(2)', 12, { hy: 'Սոցցանցերի կոճակ', ru: 'Кнопка соцсети' }],
+    ],
+  },
+};
+
+const EXAM = EXAMS[process.argv[2]];
+const LANG = process.argv[3] || 'hy';
 const CFG = LANGS[LANG];
-if (!CFG) throw new Error('language must be hy or ru');
+if (!EXAM || !CFG) throw new Error('usage: node tools/make_design.js <1|2> <hy|ru>');
+const EXAM_DIR = path.join(ROOT, 'exam-' + process.argv[2]);
 const FONT_LINK = `https://fonts.googleapis.com/css2?family=${CFG.font.replace(/ /g, '+')}:wght@400;600;700&display=swap`;
-const PAGE = 'file://' + path.join(ROOT, CFG.solution, 'index.html');
-const OUT = path.join(ROOT, CFG.out, 'design');
+const PAGE = 'file://' + path.join(EXAM_DIR, CFG.solution, 'index.html');
+const OUT = path.join(EXAM_DIR, CFG.out, 'design');
 const TMP = fs.mkdtempSync(path.join(require('os').tmpdir(), 'design-'));
 
 async function setupRoutes(page) {
@@ -72,7 +136,7 @@ async function desktop(browser) {
   // one picture per section, for the task description
   const dir = path.join(OUT, 'sections');
   fs.mkdirSync(dir, { recursive: true });
-  const parts = ['header', 'hero', 'features', 'tours', 'gallery', 'footer'];
+  const parts = EXAM.sections;
   for (let i = 0; i < parts.length; i++) {
     await page.locator('.' + parts[i]).screenshot({ path: path.join(dir, `${i + 1}-${parts[i]}.png`) });
   }
@@ -90,26 +154,7 @@ async function mobile(browser) {
 async function scheme(browser) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await preparePage(page);
-  await page.evaluate(() => {
-    const FLEX = '#db2777';
-    const GRID = '#2563eb';
-    const items = [
-      ['.nav', 'flex · justify-content: space-between · align-items: center', FLEX, 'tl'],
-      ['.menu', 'flex · gap', FLEX, 'below'],
-      ['.hero', 'flex · flex-direction: column · justify-content: center · align-items: center', FLEX, 'tl'],
-      ['.hero-buttons', 'flex · gap', FLEX, 'below'],
-      ['.features-list', 'flex · justify-content: space-between · gap', FLEX, 'above'],
-      ['.feature', 'flex · column · align-items: center', FLEX, 'bl'],
-      ['.tours-grid', 'grid · grid-template-columns: repeat(3, 1fr) · gap', GRID, 'above'],
-      ['.card-info', 'flex · gap', FLEX, 'tr'],
-      ['.card-footer', 'flex · space-between · align-items: center', FLEX, 'tc'],
-      ['.gallery-grid', 'grid · repeat(4, 1fr) · grid-template-rows: 220px 220px', GRID, 'above'],
-      ['.gallery-grid .big', 'grid-column: span 2 · grid-row: span 2', GRID, 'tl'],
-      ['.footer-grid', 'grid · grid-template-columns: 2fr 1fr 1fr', GRID, 'above'],
-      ['.social', 'flex · gap', FLEX, 'below'],
-      ['.footer-links', 'flex · column', FLEX, 'tr'],
-      ['.contacts li:last-child', 'flex · align-items: center', FLEX, 'below'],
-    ];
+  await page.evaluate((items) => {
     document.querySelector('.header').style.position = 'relative';
     for (const [sel, text, color, where] of items) {
       const el = document.querySelector(sel);
@@ -137,7 +182,7 @@ async function scheme(browser) {
       label.style.left = pos[0] + 'px';
       label.style.top = pos[1] + 'px';
     }
-  });
+  }, EXAM.scheme);
   await page.screenshot({ path: path.join(OUT, 'scheme.png'), fullPage: true });
   await page.close();
 }
@@ -146,20 +191,10 @@ async function scheme(browser) {
 async function hovers(browser) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await preparePage(page);
-  const shots = [
-    [CFG.titles[0], '.menu', '.menu li:nth-child(2) a', 12],
-    [CFG.titles[1], '.header .btn', '.header .btn', 12],
-    [CFG.titles[2], '.btn-outline', '.btn-outline', 12],
-    [CFG.titles[3], '.feature', '.feature', 14],
-    [CFG.titles[4], '.card', '.card', 18],
-    [CFG.titles[5], '.card-btn', '.card-btn', 10],
-    [CFG.titles[6], '.gallery-grid img:nth-child(2)', '.gallery-grid img:nth-child(2)', 18],
-    [CFG.titles[7], '.social', '.social a:nth-child(2)', 12],
-    [CFG.titles[8], '.footer-links', '.footer-links li:nth-child(2) a', 12],
-  ];
   const rows = [];
-  for (let i = 0; i < shots.length; i++) {
-    const [title, boxSel, hoverSel, pad] = shots[i];
+  for (let i = 0; i < EXAM.hovers.length; i++) {
+    const [boxSel, hoverSel, pad, titles] = EXAM.hovers[i];
+    const title = titles[LANG];
     await page.mouse.move(1, 1);
     await page.$eval(boxSel, (el) => el.scrollIntoView({ block: 'center' }));
     await page.waitForTimeout(450);
@@ -188,7 +223,7 @@ async function hovers(browser) {
     .row b { font-size: 17px; }
     .cell { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
     .tag { font-size: 13px; font-weight: 700; padding: 1px 10px; border-radius: 10px; background: #e2e8f0; }
-    .tag.h { background: #f97316; color: white; }
+    .tag.h { background: ${EXAM.accent}; color: white; }
     img { max-width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; }
   </style></head><body><h1>${CFG.sheetTitle}</h1>` +
     rows.map((r) => `<div class="row"><b>${r.title}</b>

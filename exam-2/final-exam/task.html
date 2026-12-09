@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Վերջնական աշխատանք № 2 · HTML + CSS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Noto Sans Armenian", sans-serif; color: #1f2937; background: #f1f5f9; line-height: 1.6; font-size: 16px; }
+    .page { max-width: 980px; margin: 0 auto; padding: 40px 24px 60px; }
+    h1 { font-size: 34px; line-height: 1.25; margin: 6px 0 12px; }
+    h2 { font-size: 24px; margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
+    h3 { font-size: 18px; margin: 18px 0 8px; }
+    p + p { margin-top: 8px; }
+    a { color: #15803d; }
+    code, .mono { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: 14px; }
+    code { background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 4px; padding: 0 5px; }
+    ul.list { padding-left: 22px; }
+    ul.list li { margin: 4px 0; }
+
+    .top { background: #1f2937; color: white; border-radius: 16px; padding: 32px 36px; }
+    .kicker { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #86efac; font-weight: 700; }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .meta span { background: rgba(255, 255, 255, 0.12); border-radius: 20px; padding: 4px 14px; font-size: 14px; }
+
+    .box { background: white; border-radius: 16px; padding: 28px 32px; margin-top: 22px; }
+    .num { width: 36px; height: 36px; flex-shrink: 0; display: flex; justify-content: center; align-items: center;
+           border-radius: 50%; background: #16a34a; color: white; font-size: 17px; }
+    .pts { margin-left: auto; font-size: 14px; font-weight: 700; background: #dcfce7; color: #15803d; padding: 2px 12px; border-radius: 12px; white-space: nowrap; }
+
+    .shot { display: block; width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; margin: 6px 0 4px; }
+    .caption { font-size: 13px; color: #64748b; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .chips code { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+    .hover { margin-top: 14px; background: #f8fafc; border-left: 4px solid #16a34a; border-radius: 6px; padding: 10px 14px; }
+    .hint { margin-top: 12px; font-size: 15px; color: #475569; }
+    .hint::before { content: "Հուշում. "; font-weight: 700; color: #1e293b; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 15px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    th { background: #f8fafc; font-size: 14px; }
+    td.r, th.r { text-align: right; white-space: nowrap; }
+    td.mono { white-space: nowrap; }
+    .sw { display: inline-block; width: 18px; height: 18px; border-radius: 4px; border: 1px solid #cbd5e1; vertical-align: -3px; margin-right: 8px; }
+
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    pre { background: #1f2937; color: #e2e8f0; border-radius: 10px; padding: 14px 18px; font-size: 14px; overflow-x: auto; line-height: 1.5; }
+    .check li { list-style: none; margin: 6px 0; }
+    .check li::before { content: "☐"; margin-right: 10px; color: #16a34a; font-size: 18px; }
+    .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 10px; }
+    .rules > div { border-radius: 10px; padding: 14px 18px; }
+    .ok { background: #f0fdf4; border: 1px solid #bbf7d0; }
+    .no { background: #fef2f2; border: 1px solid #fecaca; }
+
+    @media (max-width: 700px) { .grid2, .rules { grid-template-columns: 1fr; } }
+    @media print {
+      body { background: white; font-size: 13px; }
+      .page { padding: 0; max-width: none; }
+      .box { padding: 16px 0; margin-top: 10px; break-inside: avoid; }
+      .box.long { break-inside: auto; }
+      .top { color: #1f2937; background: white; border: 2px solid #1f2937; }
+      .meta span { border: 1px solid #94a3b8; }
+      .no-print { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <p class="kicker">HTML + CSS · Վերջնական աշխատանք № 2</p>
+    <h1>«Այգի» մրգերի խանութի կայքի գլխավոր էջը</h1>
+    <p>Հավաքեք մեկ էջանոց կայք՝ ըստ մակետի։ Աշխատանքը ստուգում է Flexbox-ը, Grid-ը և <code style="color:#1f2937">:hover</code> էֆեկտները։</p>
+    <div class="meta">
+      <span>⏱ Ժամանակ՝ 2 ժամ</span>
+      <span>🎯 Առավելագույնը՝ 100 միավոր</span>
+      <span>⭐ Բոնուս՝ +10 միավոր</span>
+      <span>Անուն, ազգանուն՝ ______________________</span>
+    </div>
+  </header>
+
+  <!-- ============ ՆԵՐԱԾՈՒԹՅՈՒՆ ============ -->
+  <section class="box">
+    <h2>Ինչ պետք է անել</h2>
+    <p>Ստեղծեք <b>index.html</b> և <b>style.css</b> ֆայլերը այս թղթապանակում և հավաքեք էջը այնպես, որ այն հնարավորինս նման լինի <b>design/desktop.png</b> մակետին։
+       Պիքսել առ պիքսել ճշտություն պետք չէ, բայց դասավորությունը, գույները, չափերը և hover էֆեկտները պետք է համընկնեն։</p>
+
+    <div class="grid2" style="margin-top:16px">
+      <div>
+        <h3>Ինչ է տրված</h3>
+<pre>final-exam/
+├─ task.html     ← այս առաջադրանքը
+├─ texts.txt     ← էջի բոլոր տեքստերը
+├─ images/       ← 8 նկար (.svg)
+└─ design/
+   ├─ desktop.png  ← մակետը
+   ├─ hover.png    ← hover վիճակները
+   ├─ scheme.png   ← որտեղ flex, որտեղ grid
+   └─ mobile.png   ← բոնուսի համար</pre>
+      </div>
+      <div>
+        <h3>Ինչ պետք է ստեղծել</h3>
+<pre>final-exam/
+├─ <b style="color:#86efac">index.html</b>
+├─ <b style="color:#86efac">style.css</b>
+├─ texts.txt
+├─ images/
+└─ design/</pre>
+        <p class="hint">Տեքստերը մի՛ մուտքագրեք ձեռքով. պատճենեք <b>texts.txt</b>-ից։ Այնտեղ են նաև իկոնկաների class-երը և նկարների անունները։</p>
+      </div>
+    </div>
+
+    <h3>Մակետը</h3>
+    <div class="no-print">
+      <a href="design/desktop.png" target="_blank"><img class="shot" src="design/desktop.png" alt="Էջի մակետը"></a>
+      <p class="caption">Սեղմեք նկարի վրա՝ բնօրինակ չափով բացելու համար (1280px լայնություն)։</p>
+    </div>
+    <p class="caption">Ամբողջ մակետը՝ <b>design/desktop.png</b>, իսկ ամեն բաժնի նկարը՝ ստորև։</p>
+  </section>
+
+  <!-- ============ ԿԱՆՈՆՆԵՐ ============ -->
+  <section class="box">
+    <h2>Ընդհանուր պահանջներ</h2>
+    <ul class="list">
+      <li>HTML-ը և CSS-ը՝ առանձին ֆայլերում։ <code>style.css</code>-ը միացված է <code>&lt;link&gt;</code>-ով, <code>style=""</code> ատրիբուտ չօգտագործել։</li>
+      <li>Թեգեր՝ <code>header</code>, <code>section</code>, <code>footer</code>, <code>h1</code>–<code>h3</code>, <code>ul/li</code>, <code>a</code>, <code>img</code>։ Էջում միայն մեկ <code>h1</code>։</li>
+      <li>Ձևավորումը՝ class-երով։ Բոլոր նկարներն ունեն <code>alt</code>։</li>
+      <li>Դասավորությունը՝ միայն <b>flex</b>-ով և <b>grid</b>-ով (ոչ float, ոչ table)։</li>
+      <li>Բովանդակությունը էջի մեջտեղում է՝ առավելագույնը <b>1200px</b> լայնությամբ.
+        <code>.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }</code></li>
+      <li>CSS-ի սկզբում՝ <code>* { margin: 0; padding: 0; box-sizing: border-box; }</code></li>
+      <li>Մենյուի հղումները տանում են բաժիններին՝ <code>#home</code>, <code>#products</code>, <code>#gardens</code>, <code>#contacts</code>։</li>
+    </ul>
+    <div class="rules">
+      <div class="ok"><b>Կարելի է</b><br>Դասընթացի ներկայացումները և հուշաթերթերը, DevTools (F12), texts.txt-ը։</div>
+      <div class="no"><b>Չի կարելի</b><br>Պատրաստի կոդ պատճենել ինտերնետից կամ AI-ից, օգտվել ընկերոջ օգնությունից։</div>
+    </div>
+  </section>
+
+  <!-- ============ ՈՃԻ ՈՒՂԵՑՈՒՅՑ ============ -->
+  <section class="box">
+    <h2>Ոճի ուղեցույց</h2>
+    <div class="grid2">
+      <div>
+        <h3>Գույներ</h3>
+        <table>
+          <tr><td><span class="sw" style="background:#1f2937"></span><span class="mono">#1f2937</span></td><td>տեքստ, footer-ի ֆոն</td></tr>
+          <tr><td><span class="sw" style="background:#16a34a"></span><span class="mono">#16a34a</span></td><td>կոճակներ, իկոնկաներ, գներ</td></tr>
+          <tr><td><span class="sw" style="background:#15803d"></span><span class="mono">#15803d</span></td><td>կոճակի hover, պիտակի տեքստ</td></tr>
+          <tr><td><span class="sw" style="background:#6b7280"></span><span class="mono">#6b7280</span></td><td>մոխրագույն տեքստ</td></tr>
+          <tr><td><span class="sw" style="background:#f0fdf4"></span><span class="mono">#f0fdf4</span></td><td>hero-ի և «Այգիներ»-ի ֆոն</td></tr>
+          <tr><td><span class="sw" style="background:#dcfce7"></span><span class="mono">#dcfce7</span></td><td>պիտակ, զամբյուղի կոճակ</td></tr>
+          <tr><td><span class="sw" style="background:#e5e7eb"></span><span class="mono">#e5e7eb</span></td><td>քարտի եզրագիծ</td></tr>
+          <tr><td><span class="sw" style="background:#374151"></span><span class="mono">#374151</span></td><td>սոցցանցի կոճակ</td></tr>
+          <tr><td><span class="sw" style="background:#d1d5db"></span><span class="mono">#d1d5db</span></td><td>footer-ի տեքստ</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3>Չափեր</h3>
+        <table>
+          <tr><td>Header-ի բարձրություն</td><td class="r">80px</td></tr>
+          <tr><td>Hero-ի padding (վերև/ներքև) · նկարի լայնություն</td><td class="r">60px · 500px</td></tr>
+          <tr><td>Բաժնի padding (վերև/ներքև)</td><td class="r">80px</td></tr>
+          <tr><td>h1 · բաժնի վերնագիր (h2)</td><td class="r">56px · 40px</td></tr>
+          <tr><td>Քարտերի կլորացում · ներքին padding</td><td class="r">16px · 16px</td></tr>
+          <tr><td>Կոճակների կլորացում</td><td class="r">30px</td></tr>
+          <tr><td>Մրգի նկարի բարձրություն</td><td class="r">200px</td></tr>
+          <tr><td>Այգիների տողեր</td><td class="r">200px 200px</td></tr>
+          <tr><td>gap՝ քարտեր · այգիներ</td><td class="r">24px · 20px</td></tr>
+          <tr><td>Կլոր կոճակներ (զամբյուղ, սոցցանց)</td><td class="r">44px</td></tr>
+        </table>
+        <h3>Տառատեսակ և իկոնկաներ</h3>
+        <p><b>Noto Sans Armenian</b> (Google Fonts) և <b>Font Awesome 6</b>. երկու <code>&lt;link&gt;</code>-ն էլ կան texts.txt-ում։ Դրանք դրեք <code>head</code>-ում՝ <code>style.css</code>-ից առաջ։</p>
+        <p class="hint">Եթե դասարանում ինտերնետ չկա, իկոնկաների փոխարեն դրեք էմոջի (🌱 📍 🛒 📞 ✉)։ Միավոր չի իջնի։</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 1. HEADER ============ -->
+  <section class="box">
+    <h2><span class="num">1</span> Header <span class="pts">12 միավոր</span></h2>
+    <img class="shot" src="design/sections/1-header.png" alt="Header">
+    <ul class="list">
+      <li>Մեկ շարքում՝ ձախում լոգոն (իկոնկա + «Այգի»), աջում մենյուն (4 հղում)։</li>
+      <li>Բարձրությունը 80px է, ֆոնը՝ սպիտակ, ներքևում՝ թեթև ստվեր (<code>box-shadow</code>)։</li>
+      <li>Մենյուն գրեք <code>ul/li</code>-ով՝ առանց կետերի և առանց ընդգծման։ Հղումների միջև՝ 36px։</li>
+    </ul>
+    <div class="chips"><code>display: flex</code><code>justify-content: space-between</code><code>align-items: center</code><code>gap</code><code>list-style: none</code><code>text-decoration: none</code></div>
+    <div class="hover"><b>Hover.</b> Մենյուի հղումը դառնում է կանաչ (<code>#16a34a</code>)։</div>
+  </section>
+
+  <!-- ============ 2. HERO ============ -->
+  <section class="box">
+    <h2><span class="num">2</span> Hero՝ գլխավոր բլոկ <span class="pts">18 միավոր</span></h2>
+    <img class="shot" src="design/sections/2-hero.png" alt="Hero">
+    <ul class="list">
+      <li>Բաց կանաչ ֆոն (<code>#f0fdf4</code>), վերևից և ներքևից՝ 60px։</li>
+      <li>Մեկ շարքում երկու մաս՝ <b>ձախում տեքստը</b>, <b>աջում նկարը</b> (<code>images/hero.svg</code>, 500px լայնությամբ)։ Երկու մասն էլ ուղղահայաց մեջտեղում են։</li>
+      <li>Տեքստի մասը՝ առավելագույնը 520px. պիտակ (բաց կանաչ ֆոնով, կլոր), h1՝ 56px երկու տողով (երկրորդ տողը՝ <code>&lt;span&gt;</code>-ով կանաչ), մոխրագույն տեքստ և «Պատվիրել» կոճակը՝ սլաքով։ Դրանք իրար տակ են, ձախ եզրով, միմյանցից 20px հեռու։</li>
+    </ul>
+    <div class="chips"><code>display: flex</code><code>justify-content: space-between</code><code>align-items: center</code><code>gap</code><code>max-width</code><code>flex-direction: column</code><code>align-items: flex-start</code><code>&lt;br&gt;</code></div>
+    <div class="hover"><b>Hover.</b> Կոճակը մգանում է (<code>#15803d</code>) և բարձրանում 3px-ով (<code>transform: translateY(-3px)</code>)։</div>
+    <p class="hint">Պիտակը, վերնագիրը, տեքստը և կոճակը դրեք մեկ <code>&lt;div&gt;</code>-ի մեջ։ Այդ դեպքում flex կոնտեյները կունենա ընդամենը երկու երեխա՝ տեքստի բլոկը և նկարը։ Իսկ տեքստի բլոկն ինքը կարող է լինել flex՝ <code>column</code> ուղղությամբ. <code>align-items: flex-start</code>-ը թույլ չի տալիս, որ պիտակը և կոճակը ձգվեն ամբողջ լայնությամբ։</p>
+  </section>
+
+  <!-- ============ 3. PRODUCTS ============ -->
+  <section class="box">
+    <h2><span class="num">3</span> Մրգեր <span class="pts">22 միավոր</span></h2>
+    <img class="shot" src="design/sections/3-products.png" alt="Մրգեր">
+    <ul class="list">
+      <li>Վերնագիրը և ենթավերնագիրը կենտրոնում են։</li>
+      <li>4 քարտ մեկ շարքում՝ <b>4 հավասար սյունակ</b>, քարտերի միջև 24px։</li>
+      <li>Քարտ՝ սպիտակ ֆոն, 1px եզրագիծ (<code>#e5e7eb</code>), կլոր անկյուններ, ներսից 16px։ Նկարը 200px բարձրությամբ է, չի ձգվում, կլորացումը՝ 12px։</li>
+      <li>Անվան տակ՝ մարզը (մոխրագույն, 14px, կանաչ իկոնկայով)։</li>
+      <li>Քարտի ներքևում՝ գինը ձախում, զամբյուղի կլոր կոճակը (44×44px, իկոնկան՝ ուղիղ մեջտեղում) աջում։</li>
+    </ul>
+    <div class="chips"><code>display: grid</code><code>grid-template-columns: repeat(4, 1fr)</code><code>gap</code><code>object-fit: cover</code><code>display: flex</code><code>justify-content: space-between</code><code>align-items: center</code><code>border-radius: 50%</code></div>
+    <div class="hover"><b>Hover.</b> Քարտը բարձրանում է 8px-ով (<code>translateY(-8px)</code>) և ստանում է ստվեր։ Զամբյուղի կոճակը դառնում է կանաչ, իկոնկան՝ սպիտակ, և կոճակը մի քիչ մեծանում է (<code>scale(1.1)</code>)։</div>
+    <p class="hint">Իկոնկան կլոր կոճակի մեջտեղում դնելու համար կոճակն ինքը դարձրեք flex՝ <code>justify-content: center; align-items: center</code>։</p>
+  </section>
+
+  <!-- ============ 4. GARDENS ============ -->
+  <section class="box">
+    <h2><span class="num">4</span> Մեր այգիները <span class="pts">16 միավոր</span></h2>
+    <img class="shot" src="design/sections/4-gardens.png" alt="Մեր այգիները">
+    <ul class="list">
+      <li>Բաց կանաչ ֆոն (<code>#f0fdf4</code>)։ Վերնագիրը և ենթավերնագիրը կենտրոնում են։</li>
+      <li>Ցանց՝ <b>2 սյունակ</b>. առաջինը երկու անգամ լայն է երկրորդից։ <b>2 տող</b>՝ յուրաքանչյուրը 200px, gap՝ 20px։</li>
+      <li>Առաջին նկարը մեծ է. զբաղեցնում է <b>2 տող</b>։ Մյուս երկուսը աջում են՝ իրար տակ։</li>
+      <li>Նկարները լրացնում են իրենց բջիջը (<code>width: 100%; height: 100%</code>) և չեն ձգվում։ Կլորացում՝ 16px։</li>
+    </ul>
+    <div class="chips"><code>display: grid</code><code>grid-template-columns: 2fr 1fr</code><code>grid-template-rows: 200px 200px</code><code>grid-row: span 2</code><code>object-fit: cover</code></div>
+    <div class="hover"><b>Hover.</b> Նկարը մի փոքր մեծանում է (<code>scale(1.04)</code>) և ստանում է ստվեր։</div>
+  </section>
+
+  <!-- ============ 5. FOOTER ============ -->
+  <section class="box">
+    <h2><span class="num">5</span> Footer <span class="pts">12 միավոր</span></h2>
+    <img class="shot" src="design/sections/5-footer.png" alt="Footer">
+    <ul class="list">
+      <li>Մուգ ֆոն (<code>#1f2937</code>), վերևից և ներքևից՝ 40px։</li>
+      <li>Մեկ շարքում երեք մաս՝ ուղղահայաց մեջտեղում. ձախում՝ լոգոն (սպիտակ) և տակը copyright-ը, մեջտեղում՝ հեռախոսը և էլ. փոստը իկոնկաներով, աջում՝ սոցցանցերի 3 կլոր կոճակ (44×44px)։</li>
+    </ul>
+    <div class="chips"><code>display: flex</code><code>justify-content: space-between</code><code>align-items: center</code><code>gap</code><code>border-radius: 50%</code></div>
+    <div class="hover"><b>Hover.</b> Սոցցանցի կոճակը դառնում է կանաչ և բարձրանում 4px-ով։</div>
+    <p class="hint">Սոցցանցի կոճակը նույն ձևով է արված, ինչ զամբյուղի կոճակը. նույն CSS-ը կարող եք կրկին օգտագործել։</p>
+  </section>
+
+  <!-- ============ HOVER ============ -->
+  <section class="box">
+    <h2><span class="num">★</span> Hover և transition <span class="pts">10 միավոր</span></h2>
+    <p>Էջում պետք է լինի <b>6 hover էֆեկտ</b>. բոլորը ցույց են տրված <b>design/hover.png</b>-ում։ Բոլոր փոփոխությունները պետք է լինեն սահուն՝ <code>transition: 0.3s</code>։</p>
+    <p class="hint"><code>transition</code>-ը գրում ենք հիմնական սելեկտորում (<code>.btn</code>), ոչ թե <code>.btn:hover</code>-ում. այլապես անիմացիան կաշխատի միայն մեկ ուղղությամբ։</p>
+    <a href="design/hover.png" target="_blank"><img class="shot" src="design/hover.png" alt="Hover վիճակները" style="margin-top:14px"></a>
+  </section>
+
+  <!-- ============ SCHEME ============ -->
+  <section class="box">
+    <h2>Հուշում՝ էջի սխեման</h2>
+    <p>Վարդագույն շրջանակները <b>flex</b> են, կապույտները՝ <b>grid</b>։ Կարող եք նայել, եթե չգիտեք, թե որտեղից սկսել։</p>
+    <a href="design/scheme.png" target="_blank"><img class="shot" src="design/scheme.png" alt="Flex և grid սխեման"></a>
+  </section>
+
+  <!-- ============ BONUS ============ -->
+  <section class="box">
+    <h2>Բոնուսային առաջադրանքներ <span class="pts">+10 միավոր</span></h2>
+    <table>
+      <tr><td>Header-ը scroll-ի ժամանակ կպչում է վերևում՝ <code>position: sticky; top: 0; z-index: 10</code></td><td class="r">+3</td></tr>
+      <tr><td>«Թոփ» պիտակը ծիրանի նկարի վերևի ձախ անկյունում՝ քարտին <code>position: relative</code>, պիտակին <code>position: absolute</code></td><td class="r">+3</td></tr>
+      <tr><td>Էջը հեռախոսում (<b>design/mobile.png</b>)՝ <code>@media</code>. մենյուն թաքնված է, hero-ն իրար տակ է, քարտերը և այգիները՝ մեկ սյունակով, footer-ը՝ իրար տակ և կենտրոնում</td><td class="r">+4</td></tr>
+    </table>
+  </section>
+
+  <!-- ============ PLAN ============ -->
+  <section class="box">
+    <div class="grid2">
+      <div>
+        <h2>Ժամանակի պլան</h2>
+        <table>
+          <tr><td class="mono">0:00–0:10</td><td>Կարդալ առաջադրանքը, ստեղծել ֆայլերը, գրել HTML-ի կմախքը</td></tr>
+          <tr><td class="mono">0:10–0:25</td><td>Header</td></tr>
+          <tr><td class="mono">0:25–0:50</td><td>Hero</td></tr>
+          <tr><td class="mono">0:50–1:20</td><td>Մրգեր</td></tr>
+          <tr><td class="mono">1:20–1:40</td><td>Մեր այգիները</td></tr>
+          <tr><td class="mono">1:40–1:55</td><td>Footer</td></tr>
+          <tr><td class="mono">1:55–2:00</td><td>Ստուգում, բոնուսներ</td></tr>
+        </table>
+        <p class="hint">Եթե ինչ-որ բան չի ստացվում 10 րոպեից ավելի, անցեք հաջորդ բաժնին և վերադարձեք վերջում։</p>
+      </div>
+      <div>
+        <h2>Միավորներ</h2>
+        <table>
+          <tr><td>HTML-ի կառուցվածք և կանոններ</td><td class="r">10</td></tr>
+          <tr><td>1. Header</td><td class="r">12</td></tr>
+          <tr><td>2. Hero</td><td class="r">18</td></tr>
+          <tr><td>3. Մրգեր</td><td class="r">22</td></tr>
+          <tr><td>4. Մեր այգիները</td><td class="r">16</td></tr>
+          <tr><td>5. Footer</td><td class="r">12</td></tr>
+          <tr><td>Hover և transition</td><td class="r">10</td></tr>
+          <tr><th>Ընդամենը</th><th class="r">100 (+10)</th></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHECKLIST ============ -->
+  <section class="box">
+    <h2>Ստուգեք հանձնելուց առաջ</h2>
+    <ul class="check">
+      <li>Ֆայլերը պահված են (Ctrl + S), և էջը թարմացված է բրաուզերում (F5)։</li>
+      <li><code>index.html</code>-ը և <code>style.css</code>-ը գտնվում են <code>images</code> թղթապանակի կողքին։</li>
+      <li>Բոլոր նկարները և իկոնկաները երևում են (չկա «կոտրված նկարի» նշան)։</li>
+      <li>Մենյուի հղումները տանում են ճիշտ բաժին։</li>
+      <li>Բոլոր 6 hover էֆեկտներն աշխատում են և սահուն են։</li>
+      <li>Էջը նման է մակետին 1280px լայնությամբ էկրանին։</li>
+    </ul>
+  </section>
+
+</div>
+</body>
+</html>

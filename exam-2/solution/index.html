@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Այգի — թարմ մրգեր ուղիղ այգուց</title>
+
+  <!-- Հայերեն տառատեսակ՝ Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Իկոնկաներ՝ Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <!-- Մեր ոճերը՝ միշտ վերջում -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== 1. HEADER ===================== -->
+  <header class="header">
+    <div class="container nav">
+      <a href="#home" class="logo"><i class="fa-solid fa-seedling"></i> Այգի</a>
+
+      <ul class="menu">
+        <li><a href="#home">Գլխավոր</a></li>
+        <li><a href="#products">Մրգեր</a></li>
+        <li><a href="#gardens">Այգիներ</a></li>
+        <li><a href="#contacts">Կապ</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ===================== 2. HERO ===================== -->
+  <section class="hero" id="home">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <p class="hero-label">Թարմ բերք ամեն օր</p>
+        <h1>Մրգեր<br><span>ուղիղ այգուց</span></h1>
+        <p class="hero-desc">Հայկական ծիրան, նուռ և խաղող՝ առանց միջնորդների։ Պատվերը կառաքենք նույն օրը։</p>
+        <a href="#products" class="btn">Պատվիրել <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <img src="images/hero.svg" alt="Զամբյուղ մրգերով">
+    </div>
+  </section>
+
+  <!-- ===================== 3. ՄՐԳԵՐ ===================== -->
+  <section class="products" id="products">
+    <div class="container">
+      <h2 class="section-title">Մեր մրգերը</h2>
+      <p class="section-subtitle">Հավաքված այս շաբաթ՝ Հայաստանի տարբեր մարզերում</p>
+
+      <div class="products-grid">
+        <div class="card">
+          <span class="badge">Թոփ</span>
+          <img src="images/apricot.svg" alt="Ծիրան">
+          <h3>Ծիրան</h3>
+          <p class="origin"><i class="fa-solid fa-location-dot"></i> Արարատ</p>
+          <div class="card-footer">
+            <span class="price">1 200 ֏</span>
+            <a href="#" class="add-btn" aria-label="Ավելացնել զամբյուղ"><i class="fa-solid fa-cart-plus"></i></a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="images/pomegranate.svg" alt="Նուռ">
+          <h3>Նուռ</h3>
+          <p class="origin"><i class="fa-solid fa-location-dot"></i> Սյունիք</p>
+          <div class="card-footer">
+            <span class="price">1 500 ֏</span>
+            <a href="#" class="add-btn" aria-label="Ավելացնել զամբյուղ"><i class="fa-solid fa-cart-plus"></i></a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="images/grapes.svg" alt="Խաղող">
+          <h3>Խաղող</h3>
+          <p class="origin"><i class="fa-solid fa-location-dot"></i> Վայոց ձոր</p>
+          <div class="card-footer">
+            <span class="price">1 000 ֏</span>
+            <a href="#" class="add-btn" aria-label="Ավելացնել զամբյուղ"><i class="fa-solid fa-cart-plus"></i></a>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="images/peach.svg" alt="Դեղձ">
+          <h3>Դեղձ</h3>
+          <p class="origin"><i class="fa-solid fa-location-dot"></i> Արմավիր</p>
+          <div class="card-footer">
+            <span class="price">900 ֏</span>
+            <a href="#" class="add-btn" aria-label="Ավելացնել զամբյուղ"><i class="fa-solid fa-cart-plus"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 4. ԱՅԳԻՆԵՐ ===================== -->
+  <section class="gardens" id="gardens">
+    <div class="container">
+      <h2 class="section-title">Մեր այգիները</h2>
+      <p class="section-subtitle">12 հեկտար պտղատու այգի՝ Արարատ լեռան ստորոտին</p>
+
+      <div class="gardens-grid">
+        <img class="big" src="images/garden-1.svg" alt="Ծիրանի այգի և Արարատ լեռը">
+        <img src="images/garden-2.svg" alt="Խաղողի այգի">
+        <img src="images/garden-3.svg" alt="Արկղեր թարմ բերքով">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 5. FOOTER ===================== -->
+  <footer class="footer" id="contacts">
+    <div class="container footer-inner">
+      <div>
+        <a href="#home" class="logo"><i class="fa-solid fa-seedling"></i> Այգի</a>
+        <p class="copyright">© 2026 Այգի։ Բոլոր իրավունքները պաշտպանված են։</p>
+      </div>
+
+      <ul class="contacts">
+        <li><i class="fa-solid fa-phone"></i> +374 10 555 777</li>
+        <li><i class="fa-solid fa-envelope"></i> hello@aygi.am</li>
+      </ul>
+
+      <div class="social">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

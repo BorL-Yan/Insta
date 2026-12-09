@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML + CSS · Վերջնական աշխատանքներ · Итоговые работы</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Noto Sans Armenian", "Noto Sans", sans-serif; color: #1f2937; background: #f1f5f9; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    code { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: 13px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 4px; padding: 0 5px; word-break: break-all; }
+    .page { max-width: 1120px; margin: 0 auto; padding: 40px 20px 60px; }
+    .ru { color: #64748b; }
+
+    .top { background: #1f2937; color: white; border-radius: 20px; padding: 40px 44px; }
+    .kicker { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; color: #86efac; }
+    .top h1 { font-size: 38px; line-height: 1.2; margin: 8px 0 14px; }
+    .top h1 span { color: #94a3b8; font-weight: 600; }
+    .top p { color: #cbd5e1; max-width: 760px; }
+
+    .exams { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 24px; }
+    .exam { background: white; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
+    .exam img { display: block; width: 100%; height: 220px; object-fit: cover; object-position: top; border-bottom: 1px solid #e2e8f0; }
+    .exam-body { padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+    .exam h2 { font-size: 24px; line-height: 1.3; }
+    .exam h2 small { display: block; font-size: 15px; font-weight: 600; color: #64748b; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tags span { font-size: 13px; font-weight: 600; padding: 2px 12px; border-radius: 12px; background: var(--soft); color: var(--dark); }
+    .row { display: grid; grid-template-columns: 150px 1fr 1fr; gap: 10px; align-items: center; }
+    .row b { font-size: 14px; line-height: 1.3; }
+    .row b span { display: block; font-weight: 400; color: #64748b; }
+    .btn { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 10px;
+           font-size: 14px; font-weight: 600; border: 2px solid var(--main); color: var(--dark); transition: 0.3s; }
+    .btn:hover { background: var(--main); color: white; transform: translateY(-2px); }
+    .btn.fill { background: var(--main); color: white; }
+    .btn.fill:hover { background: var(--dark); border-color: var(--dark); }
+    .e1 { --main: #f97316; --dark: #c2410c; --soft: #ffedd5; }
+    .e2 { --main: #16a34a; --dark: #15803d; --soft: #dcfce7; }
+
+    .box { background: white; border-radius: 20px; padding: 32px 36px; margin-top: 24px; }
+    .box h2 { font-size: 26px; margin-bottom: 4px; }
+    .box > p { color: #64748b; margin-bottom: 20px; }
+    .res { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .res > div { border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; }
+    .res h3 { font-size: 18px; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+    .res h3 i { color: #16a34a; }
+    .res ul { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+    .icons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 12px; font-size: 13px; }
+    .icons div { display: flex; align-items: center; gap: 8px; }
+    .icons i { width: 22px; text-align: center; font-size: 16px; color: #1f2937; }
+    .icons + h4 { margin-top: 14px; }
+    h4 { font-size: 14px; margin-bottom: 8px; }
+    .more { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; font-weight: 600; color: #15803d; }
+    .more:hover { text-decoration: underline; }
+
+    .foot { margin-top: 24px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 14px; color: #64748b; }
+    .foot a { font-weight: 600; color: #1f2937; display: inline-flex; align-items: center; gap: 8px; }
+    .foot a:hover { color: #15803d; }
+
+    @media (max-width: 900px) {
+      .exams, .res { grid-template-columns: 1fr; }
+      .top { padding: 30px 26px; }
+      .top h1 { font-size: 30px; }
+    }
+    @media (max-width: 480px) {
+      .row { grid-template-columns: 1fr 1fr; }
+      .row b { grid-column: span 2; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <p class="kicker">HTML + CSS · Flexbox · Grid · Hover</p>
+    <h1>Վերջնական աշխատանքներ <span>· Итоговые работы</span></h1>
+    <p>Երկու մեկ էջանոց կայք, որոնք ուսանողները հավաքում են մակետով 2 ժամում։ Յուրաքանչյուրն ունի հայերեն և ռուսերեն տարբերակ։</p>
+    <p class="ru">Два одностраничных сайта, которые студенты верстают по макету за 2 часа. У каждого есть армянская и русская версия.</p>
+  </header>
+
+  <div class="exams">
+    <!-- ===== Exam 1 ===== -->
+    <article class="exam e1">
+      <img src="exam-1/final-exam/design/sections/2-hero.png" alt="«Ճամփա» կայքի մակետը">
+      <div class="exam-body">
+        <h2>№ 1 · «Ճամփա» <small>Ճամփորդական ընկերություն · Туристическая компания «Чампа»</small></h2>
+        <div class="tags"><span>6 բաժին · разделов</span><span>9 hover</span><span>12 նկար · картинок</span></div>
+        <div class="row"><b>Պատրաստի կայքը <span>Готовый сайт</span></b>
+          <a class="btn fill" href="exam-1/solution/"><i class="fa-solid fa-eye"></i> Հայերեն</a>
+          <a class="btn fill" href="exam-1/solution-ru/"><i class="fa-solid fa-eye"></i> Русский</a></div>
+        <div class="row"><b>Առաջադրանք <span>Задание</span></b>
+          <a class="btn" href="exam-1/final-exam/task.html"><i class="fa-solid fa-file-lines"></i> Հայերեն</a>
+          <a class="btn" href="exam-1/final-exam-ru/task.html"><i class="fa-solid fa-file-lines"></i> Русский</a></div>
+        <div class="row"><b>Ուսանողի փաթեթ <span>Пакет студента</span></b>
+          <a class="btn" href="downloads/exam-1-hy.zip"><i class="fa-solid fa-download"></i> hy.zip</a>
+          <a class="btn" href="downloads/exam-1-ru.zip"><i class="fa-solid fa-download"></i> ru.zip</a></div>
+      </div>
+    </article>
+
+    <!-- ===== Exam 2 ===== -->
+    <article class="exam e2">
+      <img src="exam-2/final-exam/design/sections/2-hero.png" alt="«Այգի» կայքի մակետը">
+      <div class="exam-body">
+        <h2>№ 2 · «Այգի» <small>Մրգերի խանութ · Фруктовый магазин «Айги»</small></h2>
+        <div class="tags"><span>5 բաժին · разделов</span><span>6 hover</span><span>8 նկար · картинок</span></div>
+        <div class="row"><b>Պատրաստի կայքը <span>Готовый сайт</span></b>
+          <a class="btn fill" href="exam-2/solution/"><i class="fa-solid fa-eye"></i> Հայերեն</a>
+          <a class="btn fill" href="exam-2/solution-ru/"><i class="fa-solid fa-eye"></i> Русский</a></div>
+        <div class="row"><b>Առաջադրանք <span>Задание</span></b>
+          <a class="btn" href="exam-2/final-exam/task.html"><i class="fa-solid fa-file-lines"></i> Հայերեն</a>
+          <a class="btn" href="exam-2/final-exam-ru/task.html"><i class="fa-solid fa-file-lines"></i> Русский</a></div>
+        <div class="row"><b>Ուսանողի փաթեթ <span>Пакет студента</span></b>
+          <a class="btn" href="downloads/exam-2-hy.zip"><i class="fa-solid fa-download"></i> hy.zip</a>
+          <a class="btn" href="downloads/exam-2-ru.zip"><i class="fa-solid fa-download"></i> ru.zip</a></div>
+      </div>
+    </article>
+  </div>
+
+  <!-- ===== Resources ===== -->
+  <section class="box" id="resources">
+    <h2>Ռեսուրսներ <span class="ru">· Ресурсы</span></h2>
+    <p>Ինչ տառատեսակներ, հասցեներ և իկոնկաներ են օգտագործված · Какие шрифты, адреса и иконки использованы</p>
+
+    <div class="res">
+      <div>
+        <h3><i class="fa-solid fa-font"></i> Տառատեսակ · Шрифт</h3>
+        <ul>
+          <li><b>Noto Sans Armenian</b> 400 · 600 · 700<br>հայերեն տարբերակ · армянская версия</li>
+          <li><b>Noto Sans</b> 400 · 600 · 700<br>ռուսերեն տարբերակ · русская версия</li>
+          <li class="ru">Google Fonts, SIL Open Font License. Google Fonts-ում չկա տառատեսակ, որն ունենա և՛ հայերեն, և՛ կիրիլիցա, ուստի երկու տառատեսակ է։ · В Google Fonts нет шрифта с армянскими буквами и кириллицей одновременно.</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3><i class="fa-solid fa-link"></i> Հասցեներ · Адреса</h3>
+        <ul>
+          <li><code>fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;700&amp;display=swap</code></li>
+          <li><code>fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&amp;display=swap</code></li>
+          <li><code>fonts.gstatic.com</code> — տառատեսակի ֆայլեր · файлы шрифтов</li>
+          <li><code>cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css</code></li>
+          <li class="ru">Նկարները տեղական SVG են · Картинки — локальные SVG</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3><i class="fa-solid fa-icons"></i> Իկոնկաներ · Иконки</h3>
+        <h4>№ 1 «Ճամփա»</h4>
+        <div class="icons">
+          <div><i class="fa-solid fa-mountain-sun"></i> mountain-sun</div>
+          <div><i class="fa-solid fa-route"></i> route</div>
+          <div><i class="fa-solid fa-user-tie"></i> user-tie</div>
+          <div><i class="fa-solid fa-bus"></i> bus</div>
+          <div><i class="fa-solid fa-wallet"></i> wallet</div>
+          <div><i class="fa-regular fa-clock"></i> clock (regular)</div>
+          <div><i class="fa-solid fa-location-dot"></i> location-dot</div>
+          <div><i class="fa-solid fa-phone"></i> phone</div>
+          <div><i class="fa-solid fa-envelope"></i> envelope</div>
+          <div><i class="fa-brands fa-youtube"></i> youtube</div>
+        </div>
+        <h4>№ 2 «Այգի»</h4>
+        <div class="icons">
+          <div><i class="fa-solid fa-seedling"></i> seedling</div>
+          <div><i class="fa-solid fa-arrow-right"></i> arrow-right</div>
+          <div><i class="fa-solid fa-cart-plus"></i> cart-plus</div>
+          <div><i class="fa-solid fa-location-dot"></i> location-dot</div>
+          <div><i class="fa-solid fa-phone"></i> phone</div>
+          <div><i class="fa-solid fa-envelope"></i> envelope</div>
+        </div>
+        <h4>Երկուսում էլ · В обеих</h4>
+        <div class="icons">
+          <div><i class="fa-brands fa-facebook-f"></i> facebook-f</div>
+          <div><i class="fa-brands fa-instagram"></i> instagram</div>
+          <div><i class="fa-brands fa-telegram"></i> telegram</div>
+        </div>
+      </div>
+    </div>
+
+    <a class="more" href="https://github.com/BorL-Yan/Insta/blob/claude/html-css-final-exam-bee8wd/RESOURCES.md"><i class="fa-solid fa-arrow-right"></i> Ամբողջ ցուցակը · Полный список (RESOURCES.md)</a>
+  </section>
+
+  <footer class="foot">
+    <span>Font Awesome 6.7.2 Free · Google Fonts · SVG</span>
+    <a href="downloads/teacher-full.zip"><i class="fa-solid fa-box-archive"></i> teacher-full.zip · դասավանդողի համար · для преподавателя</a>
+    <a href="https://github.com/BorL-Yan/Insta"><i class="fa-brands fa-github"></i> GitHub</a>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -2,9 +2,11 @@
 
 Usage:  python3 tools/make_zips.py
 
-  final-exam-hy.zip  student pack, Armenian   (folder final-exam/)
-  final-exam-ru.zip  student pack, Russian    (folder final-exam/)
-  teacher-full.zip   everything for the teacher: README, both packs, both solutions
+  exam-1-hy.zip     exam 1 «Ճամփա», student pack, Armenian   (folder final-exam/)
+  exam-1-ru.zip     exam 1 «Чампа», student pack, Russian    (folder final-exam/)
+  exam-2-hy.zip     exam 2 «Այգի», student pack, Armenian    (folder final-exam/)
+  exam-2-ru.zip     exam 2 «Айги», student pack, Russian     (folder final-exam/)
+  teacher-full.zip  everything for the teacher: READMEs, RESOURCES, all packs and solutions
 """
 import os
 import zipfile
@@ -37,12 +39,9 @@ def make(name, parts):
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    make("final-exam-hy.zip", [("final-exam", "final-exam")])
-    make("final-exam-ru.zip", [("final-exam-ru", "final-exam")])
-    make("teacher-full.zip", [
-        ("README.md", "README.md"),
-        ("final-exam", "final-exam"),
-        ("final-exam-ru", "final-exam-ru"),
-        ("solution", "solution"),
-        ("solution-ru", "solution-ru"),
-    ])
+    teacher = [("README.md", "README.md"), ("RESOURCES.md", "RESOURCES.md")]
+    for exam in ("exam-1", "exam-2"):
+        make(f"{exam}-hy.zip", [(f"{exam}/final-exam", "final-exam")])
+        make(f"{exam}-ru.zip", [(f"{exam}/final-exam-ru", "final-exam")])
+        teacher.append((exam, exam))
+    make("teacher-full.zip", teacher)
