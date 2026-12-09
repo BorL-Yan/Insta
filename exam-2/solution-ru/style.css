@@ -48,7 +48,6 @@ ul {
 
 .btn:hover {
   background-color: #15803d;
-  transform: translateY(-3px);
 }
 
 /* Общие заголовки разделов */
@@ -182,7 +181,6 @@ ul {
 }
 
 .card:hover {
-  transform: translateY(-8px);
   box-shadow: 0 16px 32px rgba(0, 0, 0, 0.12);
 }
 
@@ -337,7 +335,6 @@ ul {
 
 .social a:hover {
   background-color: #16a34a;
-  transform: translateY(-4px);
 }
 
 /* ---------- БОНУС: планшет и телефон ---------- */

@@ -200,7 +200,7 @@
       <li>Текстовая часть — не шире 520px: метка (светло-зелёный фон, скруглённая), h1 56px в две строки (вторая строка — зелёная, через <code>&lt;span&gt;</code>), серый текст и кнопка «Заказать» со стрелкой. Они стоят друг под другом, по левому краю, на расстоянии 20px.</li>
     </ul>
     <div class="chips"><code>display: flex</code><code>justify-content: space-between</code><code>align-items: center</code><code>gap</code><code>max-width</code><code>flex-direction: column</code><code>align-items: flex-start</code><code>&lt;br&gt;</code></div>
-    <div class="hover"><b>Hover.</b> Кнопка темнеет (<code>#15803d</code>) и поднимается на 3px (<code>transform: translateY(-3px)</code>).</div>
+    <div class="hover"><b>Hover.</b> Кнопка темнеет (<code>#15803d</code>).</div>
     <p class="hint">Положите метку, заголовок, текст и кнопку в один <code>&lt;div&gt;</code>. Тогда у flex-контейнера будет всего два ребёнка: текстовый блок и картинка. А сам текстовый блок может быть flex с направлением <code>column</code>: <code>align-items: flex-start</code> не даёт метке и кнопке растянуться на всю ширину.</p>
   </section>
 
@@ -216,7 +216,7 @@
       <li>Внизу карточки: цена слева, круглая кнопка корзины справа (44×44px, иконка ровно по центру).</li>
     </ul>
     <div class="chips"><code>display: grid</code><code>grid-template-columns: repeat(4, 1fr)</code><code>gap</code><code>object-fit: cover</code><code>display: flex</code><code>justify-content: space-between</code><code>align-items: center</code><code>border-radius: 50%</code></div>
-    <div class="hover"><b>Hover.</b> Карточка поднимается на 8px (<code>translateY(-8px)</code>) и получает тень. Кнопка корзины становится зелёной, иконка — белой, а сама кнопка немного увеличивается (<code>scale(1.1)</code>).</div>
+    <div class="hover"><b>Hover.</b> Карточка получает тень (<code>box-shadow</code>). Кнопка корзины становится зелёной, иконка — белой, а сама кнопка немного увеличивается (<code>scale(1.1)</code>).</div>
     <p class="hint">Чтобы поставить иконку в центр круглой кнопки, сделайте саму кнопку flex: <code>justify-content: center; align-items: center</code>.</p>
   </section>
 
@@ -243,7 +243,7 @@
       <li>Три части в одну строку, по центру по вертикали: слева логотип (белый) и под ним copyright, в середине телефон и e-mail с иконками, справа 3 круглые кнопки соцсетей (44×44px).</li>
     </ul>
     <div class="chips"><code>display: flex</code><code>justify-content: space-between</code><code>align-items: center</code><code>gap</code><code>border-radius: 50%</code></div>
-    <div class="hover"><b>Hover.</b> Кнопка соцсети становится зелёной и поднимается на 4px.</div>
+    <div class="hover"><b>Hover.</b> Кнопка соцсети становится зелёной.</div>
     <p class="hint">Кнопка соцсети сделана так же, как кнопка корзины: этот CSS можно использовать повторно.</p>
   </section>
 

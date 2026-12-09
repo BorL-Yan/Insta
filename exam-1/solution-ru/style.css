@@ -51,7 +51,6 @@ ul {
 .btn:hover {
   background-color: #ea580c;
   border-color: #ea580c;
-  transform: translateY(-3px);
 }
 
 /* Общие заголовки разделов */
@@ -246,7 +245,6 @@ ul {
 }
 
 .card:hover {
-  transform: translateY(-10px);
   box-shadow: 0 16px 32px rgba(0, 0, 0, 0.15);
 }
 
@@ -407,7 +405,6 @@ ul {
 
 .social a:hover {
   background-color: #f97316;
-  transform: translateY(-4px);
 }
 
 .footer-links {

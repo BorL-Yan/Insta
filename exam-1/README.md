@@ -56,7 +56,7 @@ GitHub-ում բացեք արխիվը և սեղմեք **Download raw file** (⬇
 | `grid-template-columns: repeat(3, 1fr)` | Տուրերի 6 քարտը |
 | `grid-template-columns` + `grid-template-rows` + `span` | Պատկերասրահ (4 սյունակ × 2 տող, մեծ նկարը՝ `span 2`) |
 | `grid-template-columns: 2fr 1fr 1fr` | Footer |
-| `:hover` + `transition` + `transform` | 9 տեղ՝ տես [`design/hover.png`](final-exam/design/hover.png) |
+| `:hover` + `transition` (+ `transform: scale`) | 9 տեղ՝ տես [`design/hover.png`](final-exam/design/hover.png) |
 | `.parent:hover .child` | Առավելության քարտ → իկոնկայի շրջան |
 | `position: sticky / relative / absolute`, `@media` | Բոնուս |
 

@@ -200,7 +200,7 @@
       <li>Տեքստի մասը՝ առավելագույնը 520px. պիտակ (բաց կանաչ ֆոնով, կլոր), h1՝ 56px երկու տողով (երկրորդ տողը՝ <code>&lt;span&gt;</code>-ով կանաչ), մոխրագույն տեքստ և «Պատվիրել» կոճակը՝ սլաքով։ Դրանք իրար տակ են, ձախ եզրով, միմյանցից 20px հեռու։</li>
     </ul>
     <div class="chips"><code>display: flex</code><code>justify-content: space-between</code><code>align-items: center</code><code>gap</code><code>max-width</code><code>flex-direction: column</code><code>align-items: flex-start</code><code>&lt;br&gt;</code></div>
-    <div class="hover"><b>Hover.</b> Կոճակը մգանում է (<code>#15803d</code>) և բարձրանում 3px-ով (<code>transform: translateY(-3px)</code>)։</div>
+    <div class="hover"><b>Hover.</b> Կոճակը մգանում է (<code>#15803d</code>)։</div>
     <p class="hint">Պիտակը, վերնագիրը, տեքստը և կոճակը դրեք մեկ <code>&lt;div&gt;</code>-ի մեջ։ Այդ դեպքում flex կոնտեյները կունենա ընդամենը երկու երեխա՝ տեքստի բլոկը և նկարը։ Իսկ տեքստի բլոկն ինքը կարող է լինել flex՝ <code>column</code> ուղղությամբ. <code>align-items: flex-start</code>-ը թույլ չի տալիս, որ պիտակը և կոճակը ձգվեն ամբողջ լայնությամբ։</p>
   </section>
 
@@ -216,7 +216,7 @@
       <li>Քարտի ներքևում՝ գինը ձախում, զամբյուղի կլոր կոճակը (44×44px, իկոնկան՝ ուղիղ մեջտեղում) աջում։</li>
     </ul>
     <div class="chips"><code>display: grid</code><code>grid-template-columns: repeat(4, 1fr)</code><code>gap</code><code>object-fit: cover</code><code>display: flex</code><code>justify-content: space-between</code><code>align-items: center</code><code>border-radius: 50%</code></div>
-    <div class="hover"><b>Hover.</b> Քարտը բարձրանում է 8px-ով (<code>translateY(-8px)</code>) և ստանում է ստվեր։ Զամբյուղի կոճակը դառնում է կանաչ, իկոնկան՝ սպիտակ, և կոճակը մի քիչ մեծանում է (<code>scale(1.1)</code>)։</div>
+    <div class="hover"><b>Hover.</b> Քարտը ստանում է ստվեր (<code>box-shadow</code>)։ Զամբյուղի կոճակը դառնում է կանաչ, իկոնկան՝ սպիտակ, և կոճակը մի քիչ մեծանում է (<code>scale(1.1)</code>)։</div>
     <p class="hint">Իկոնկան կլոր կոճակի մեջտեղում դնելու համար կոճակն ինքը դարձրեք flex՝ <code>justify-content: center; align-items: center</code>։</p>
   </section>
 
@@ -243,7 +243,7 @@
       <li>Մեկ շարքում երեք մաս՝ ուղղահայաց մեջտեղում. ձախում՝ լոգոն (սպիտակ) և տակը copyright-ը, մեջտեղում՝ հեռախոսը և էլ. փոստը իկոնկաներով, աջում՝ սոցցանցերի 3 կլոր կոճակ (44×44px)։</li>
     </ul>
     <div class="chips"><code>display: flex</code><code>justify-content: space-between</code><code>align-items: center</code><code>gap</code><code>border-radius: 50%</code></div>
-    <div class="hover"><b>Hover.</b> Սոցցանցի կոճակը դառնում է կանաչ և բարձրանում 4px-ով։</div>
+    <div class="hover"><b>Hover.</b> Սոցցանցի կոճակը դառնում է կանաչ։</div>
     <p class="hint">Սոցցանցի կոճակը նույն ձևով է արված, ինչ զամբյուղի կոճակը. նույն CSS-ը կարող եք կրկին օգտագործել։</p>
   </section>
 

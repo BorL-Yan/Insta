@@ -65,7 +65,7 @@ GitHub-ում բացեք արխիվը և սեղմեք **Download raw file** (⬇
 | `gap` | Մենյու, hero, քարտեր, սոցցանցեր |
 | `grid-template-columns: repeat(4, 1fr)` | Մրգերի 4 քարտը |
 | `grid-template-columns: 2fr 1fr` + `grid-template-rows` + `grid-row: span 2` | «Մեր այգիները» |
-| `:hover` + `transition` + `transform` | 6 տեղ՝ տես [`design/hover.png`](final-exam/design/hover.png) |
+| `:hover` + `transition` (+ `transform: scale`) | 6 տեղ՝ տես [`design/hover.png`](final-exam/design/hover.png) |
 | `position: sticky / relative / absolute`, `@media` | Բոնուս |
 
 ## Գնահատման աղյուսակ (100 + 10 միավոր)
@@ -136,7 +136,7 @@ GitHub-ում բացեք արխիվը և սեղմեք **Download raw file** (⬇
 | Չափանիշ | Միավոր |
 |---|---:|
 | 6 hover էֆեկտ՝ մենյուի հղում, կոճակ, մրգի քարտ, զամբյուղի կոճակ, այգու նկար, սոցցանց (1-ական միավոր) | 6 |
-| `transform`-ը ճիշտ է օգտագործված (`translateY`, `scale`) | 2 |
+| `transform: scale` ճիշտ է օգտագործված (զամբյուղի կոճակ, այգու նկար) | 2 |
 | `transition`-ը հիմնական սելեկտորում, բոլոր փոփոխությունները սահուն են | 2 |
 
 ### Բոնուս — +10
