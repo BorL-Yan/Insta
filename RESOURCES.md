@@ -1,7 +1,7 @@
 # Ռեսուրսներ · Ресурсы
 
-Ինչ տառատեսակներ, արտաքին հասցեներ, իկոնկաներ և նկարներ են օգտագործված երկու քննական աշխատանքներում։
-Ресурсы, использованные в обеих работах: шрифты, внешние адреса, иконки и картинки. Русская версия — [ниже](#русская-версия).
+Ինչ տառատեսակներ, արտաքին հասցեներ, իկոնկաներ և նկարներ են օգտագործված «Այգի» քննական աշխատանքում։
+Ресурсы, использованные в работе «Айги»: шрифты, внешние адреса, иконки и картинки. Русская версия — [ниже](#русская-версия).
 
 ---
 
@@ -9,8 +9,8 @@
 
 | Տարբերակ | Տառատեսակ | Կշիռներ | Աղբյուր | Լիցենզիա |
 |---|---|---|---|---|
-| Հայերեն (№ 1, № 2) | **Noto Sans Armenian** | 400, 600, 700 | Google Fonts | SIL Open Font License 1.1 |
-| Ռուսերեն (№ 1, № 2) | **Noto Sans** | 400, 600, 700 | Google Fonts | SIL Open Font License 1.1 |
+| Հայերեն | **Noto Sans Armenian** | 400, 600, 700 | Google Fonts | SIL Open Font License 1.1 |
+| Ռուսերեն | **Noto Sans** | 400, 600, 700 | Google Fonts | SIL Open Font License 1.1 |
 
 ```html
 <!-- հայերեն -->
@@ -43,23 +43,6 @@ body { font-family: "Noto Sans", sans-serif; }            /* ռուսերեն */
 
 ## 3. Իկոնկաներ (Font Awesome 6 Free)
 
-### № 1 «Ճամփա»
-
-| Class | Որտեղ |
-|---|---|
-| `fa-solid fa-mountain-sun` | Լոգո (header, footer) |
-| `fa-solid fa-route` | Առավելություն «30+ երթուղի» |
-| `fa-solid fa-user-tie` | Առավելություն «Փորձառու գիդեր» |
-| `fa-solid fa-bus` | Առավելություն «Նոր ավտոբուսներ» |
-| `fa-solid fa-wallet` | Առավելություն «Մատչելի գներ» |
-| `fa-regular fa-clock` | Տուրի տևողությունը (6 քարտ) |
-| `fa-solid fa-location-dot` | Տուրի մարզը (6 քարտ), հասցեն footer-ում |
-| `fa-solid fa-phone` | Հեռախոս (footer) |
-| `fa-solid fa-envelope` | Էլ. փոստ (footer) |
-| `fa-brands fa-facebook-f` · `fa-instagram` · `fa-youtube` · `fa-telegram` | Սոցցանցերի կոճակները (footer) |
-
-### № 2 «Այգի»
-
 | Class | Որտեղ |
 |---|---|
 | `fa-solid fa-seedling` | Լոգո (header, footer) |
@@ -76,14 +59,16 @@ body { font-family: "Noto Sans", sans-serif; }            /* ռուսերեն */
 
 ## 4. Նկարներ
 
-Բոլոր նկարները **SVG** են և ստեղծված են այս ռեպոզիտորիայի սցենարներով։ Ինտերնետից նկարներ չեն վերցված, ուստի դրանք կարելի է ազատ օգտագործել։
+Բոլոր նկարները **SVG** են և ստեղծված են այս ռեպոզիտորիայի սցենարով։ Ինտերնետից նկարներ չեն վերցված, ուստի դրանք կարելի է ազատ օգտագործել։
 
-| Աշխատանք | Նկարներ | Սցենար |
-|---|---|---|
-| № 1 «Ճամփա» | `hero.svg` (Արարատ, հայելային շրջված), `garni.svg`, `sevan.svg`, `dilijan.svg`, `tatev.svg`, `jermuk.svg`, `gyumri.svg`, `gallery-1…5.svg` | [`tools/exam1_images.py`](tools/exam1_images.py) |
-| № 2 «Այգի» | `hero.svg` (զամբյուղ մրգերով), `apricot.svg`, `pomegranate.svg`, `grapes.svg`, `peach.svg`, `garden-1…3.svg` | [`tools/exam2_images.py`](tools/exam2_images.py) |
+| Նկար | Ինչ է պատկերված |
+|---|---|
+| `hero.svg` | Զամբյուղ մրգերով (hero) |
+| `apricot.svg`, `pomegranate.svg`, `grapes.svg`, `peach.svg` | Ծիրան, նուռ, խաղող, դեղձ (քարտեր) |
+| `garden-1.svg` | Ծիրանի այգի և Արարատ լեռը (մեծ նկար) |
+| `garden-2.svg`, `garden-3.svg` | Խաղողի այգի, արկղեր բերքով |
 
-Ընդհանուր գործիքները՝ [`tools/svgkit.py`](tools/svgkit.py)։ Մակետների PNG նկարները (`design/`) ստեղծվում են [`tools/make_design.js`](tools/make_design.js)-ով՝ պատրաստի լուծումից։
+Սցենարը՝ [`tools/generate_images.py`](tools/generate_images.py), ընդհանուր գործիքները՝ [`tools/svgkit.py`](tools/svgkit.py)։ Մակետների PNG նկարները (`design/`) ստեղծվում են [`tools/make_design.js`](tools/make_design.js)-ով՝ պատրաստի լուծումից։
 
 ---
 
@@ -93,8 +78,8 @@ body { font-family: "Noto Sans", sans-serif; }            /* ռուսերեն */
 
 | Версия | Шрифт | Начертания | Источник | Лицензия |
 |---|---|---|---|---|
-| Армянская (№ 1, № 2) | **Noto Sans Armenian** | 400, 600, 700 | Google Fonts | SIL Open Font License 1.1 |
-| Русская (№ 1, № 2) | **Noto Sans** | 400, 600, 700 | Google Fonts | SIL Open Font License 1.1 |
+| Армянская | **Noto Sans Armenian** | 400, 600, 700 | Google Fonts | SIL Open Font License 1.1 |
+| Русская | **Noto Sans** | 400, 600, 700 | Google Fonts | SIL Open Font License 1.1 |
 
 **Почему два шрифта.** В Google Fonts нет шрифта, в котором есть и армянские буквы, и кириллица. В Noto Sans Armenian — армянские и латинские буквы, в Noto Sans — кириллица и латиница, но нет армянских. Оба шрифта из одного семейства Noto, поэтому версии выглядят одинаково.
 
@@ -115,13 +100,10 @@ body { font-family: "Noto Sans", sans-serif; }            /* ռուսերեն */
 
 ### 3. Иконки (Font Awesome 6 Free)
 
-| Работа | Классы |
-|---|---|
-| № 1 «Чампа» | `fa-mountain-sun` (логотип), `fa-route`, `fa-user-tie`, `fa-bus`, `fa-wallet` (преимущества), `fa-regular fa-clock` (длительность тура), `fa-location-dot` (область, адрес), `fa-phone`, `fa-envelope`, `fa-brands`: `fa-facebook-f`, `fa-instagram`, `fa-youtube`, `fa-telegram` |
-| № 2 «Айги» | `fa-seedling` (логотип), `fa-arrow-right` (кнопка «Заказать»), `fa-location-dot` (область), `fa-cart-plus` (кнопка корзины), `fa-phone`, `fa-envelope`, `fa-brands`: `fa-facebook-f`, `fa-instagram`, `fa-telegram` |
+`fa-seedling` (логотип), `fa-arrow-right` (кнопка «Заказать»), `fa-location-dot` (область), `fa-cart-plus` (кнопка корзины), `fa-phone`, `fa-envelope`, `fa-brands`: `fa-facebook-f`, `fa-instagram`, `fa-telegram`.
 
 Если не указано иное, класс стиля — `fa-solid`. Все иконки из **бесплатного** набора Font Awesome.
 
 ### 4. Картинки
 
-Все картинки — **SVG**, нарисованы скриптами этого репозитория ([`tools/exam1_images.py`](tools/exam1_images.py), [`tools/exam2_images.py`](tools/exam2_images.py)). Картинки из интернета не используются, поэтому их можно свободно использовать.
+Все картинки — **SVG**, нарисованы скриптом этого репозитория ([`tools/generate_images.py`](tools/generate_images.py)). Картинки из интернета не используются, поэтому их можно свободно использовать.

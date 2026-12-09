@@ -1,6 +1,6 @@
 """Small toolkit for the flat-style SVG illustrations of the exams.
 
-Used by exam1_images.py and exam2_images.py. Only the standard library is needed.
+Used by generate_images.py. Only the standard library is needed.
 """
 import math
 import os

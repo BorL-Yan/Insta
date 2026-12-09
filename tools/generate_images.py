@@ -1,7 +1,7 @@
-"""Illustrations of exam 2 («Այգի» / «Айги» fruit shop).
+"""Illustrations of the exam site («Այգի» / «Айги» fruit shop).
 
-Usage:  python3 tools/exam2_images.py
-Writes the same files into every images/ folder of exam-2.
+Usage:  python3 tools/generate_images.py
+Writes the same files into every images/ folder.
 """
 import math
 import os
@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from svgkit import Scene, f, save  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT_DIRS = [os.path.join(ROOT, "exam-2", d, "images")
+OUT_DIRS = [os.path.join(ROOT, d, "images")
             for d in ("final-exam", "final-exam-ru", "solution", "solution-ru")]
 
 
