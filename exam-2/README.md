@@ -19,6 +19,13 @@
 
 ![Մակետ](final-exam/design/sections/2-hero.png)
 
+## Առցանց
+
+| | Հայերեն | Русский |
+|---|---|---|
+| Պատրաստի կայքը | [բացել](https://raw.githack.com/BorL-Yan/Insta/HEAD/exam-2/solution/index.html) | [открыть](https://raw.githack.com/BorL-Yan/Insta/HEAD/exam-2/solution-ru/index.html) |
+| Առաջադրանքը | [բացել](https://raw.githack.com/BorL-Yan/Insta/HEAD/exam-2/final-exam/task.html) | [открыть](https://raw.githack.com/BorL-Yan/Insta/HEAD/exam-2/final-exam-ru/task.html) |
+
 ## Ներբեռնել
 
 | Արխիվ | Ինչ կա | Ում համար |

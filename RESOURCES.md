@@ -39,7 +39,7 @@ body { font-family: "Noto Sans", sans-serif; }            /* ռուսերեն */
 
 Եթե դասարանի ցանցը սահմանափակված է, պետք է բաց լինեն այս երեք դոմենները՝ **fonts.googleapis.com**, **fonts.gstatic.com**, **cdnjs.cloudflare.com**։ Առանց ինտերնետի էջերը կաշխատեն, բայց տառատեսակը կփոխարինվի համակարգայինով, իսկ իկոնկաները չեն երևա (առաջադրանքում թույլատրված է դնել էմոջի)։
 
-Կայքը ինտերնետում (GitHub Pages)՝ **https://borl-yan.github.io/Insta/**
+Կայքը ինտերնետում՝ **https://raw.githack.com/BorL-Yan/Insta/HEAD/index.html** (GitHub Pages-ը միացնելուց հետո՝ նաև https://borl-yan.github.io/Insta/)։ Այս հղումներն էլ բեռնվում են raw.githack.com-ից։
 
 ## 3. Իկոնկաներ (Font Awesome 6 Free)
 
@@ -111,7 +111,7 @@ body { font-family: "Noto Sans", sans-serif; }            /* ռուսերեն */
 
 Если сеть в классе ограничена, должны быть открыты три домена: **fonts.googleapis.com**, **fonts.gstatic.com**, **cdnjs.cloudflare.com**. Без интернета страницы работают, но шрифт будет системным, а иконки не появятся (в задании разрешено поставить эмодзи).
 
-Сайт в интернете (GitHub Pages): **https://borl-yan.github.io/Insta/**
+Сайт в интернете: **https://raw.githack.com/BorL-Yan/Insta/HEAD/index.html** (после включения GitHub Pages — также https://borl-yan.github.io/Insta/). Эти ссылки тоже загружаются с raw.githack.com.
 
 ### 3. Иконки (Font Awesome 6 Free)
 

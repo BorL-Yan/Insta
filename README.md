@@ -4,16 +4,19 @@
 
 Две итоговые работы для курса HTML/CSS: студенты верстают одностраничный сайт по макету за **2 часа**. У каждой работы есть **армянская** и **русская** версия.
 
-## 🌐 Ինտերնետում · Онлайн
+## 🌐 Բացել ինտերնետում · Открыть в интернете
 
-**https://borl-yan.github.io/Insta/** — գլխավոր էջ՝ բոլոր հղումներով · главная страница со всеми ссылками
+**Գլխավոր էջ · Главная страница → https://raw.githack.com/BorL-Yan/Insta/HEAD/index.html**
+
+Հղումները աշխատում են անմիջապես, առանց կարգավորումների։ Էջերը վերցվում են հենց այս ռեպոզիտորիայից (raw.githack.com ծառայությամբ), ուստի ամեն նոր commit-ից հետո կայքը նույնպես թարմանում է։
+Ссылки работают сразу, без настроек: страницы берутся прямо из этого репозитория (через raw.githack.com) и обновляются после каждого коммита.
 
 | | Հայերեն | Русский |
 |---|---|---|
-| № 1 «Ճամփա» · «Чампа» — կայք · сайт | [exam-1/solution/](https://borl-yan.github.io/Insta/exam-1/solution/) | [exam-1/solution-ru/](https://borl-yan.github.io/Insta/exam-1/solution-ru/) |
-| № 1 — առաջադրանք · задание | [task.html](https://borl-yan.github.io/Insta/exam-1/final-exam/task.html) | [task.html](https://borl-yan.github.io/Insta/exam-1/final-exam-ru/task.html) |
-| № 2 «Այգի» · «Айги» — կայք · сайт | [exam-2/solution/](https://borl-yan.github.io/Insta/exam-2/solution/) | [exam-2/solution-ru/](https://borl-yan.github.io/Insta/exam-2/solution-ru/) |
-| № 2 — առաջադրանք · задание | [task.html](https://borl-yan.github.io/Insta/exam-2/final-exam/task.html) | [task.html](https://borl-yan.github.io/Insta/exam-2/final-exam-ru/task.html) |
+| № 1 «Ճամփա» · «Чампа» — կայք · сайт | [բացել](https://raw.githack.com/BorL-Yan/Insta/HEAD/exam-1/solution/index.html) | [открыть](https://raw.githack.com/BorL-Yan/Insta/HEAD/exam-1/solution-ru/index.html) |
+| № 1 — առաջադրանք · задание | [բացել](https://raw.githack.com/BorL-Yan/Insta/HEAD/exam-1/final-exam/task.html) | [открыть](https://raw.githack.com/BorL-Yan/Insta/HEAD/exam-1/final-exam-ru/task.html) |
+| № 2 «Այգի» · «Айги» — կայք · сайт | [բացել](https://raw.githack.com/BorL-Yan/Insta/HEAD/exam-2/solution/index.html) | [открыть](https://raw.githack.com/BorL-Yan/Insta/HEAD/exam-2/solution-ru/index.html) |
+| № 2 — առաջադրանք · задание | [բացել](https://raw.githack.com/BorL-Yan/Insta/HEAD/exam-2/final-exam/task.html) | [открыть](https://raw.githack.com/BorL-Yan/Insta/HEAD/exam-2/final-exam-ru/task.html) |
 
 ## Աշխատանքներ · Работы
 
@@ -45,7 +48,10 @@ downloads/            ← zip արխիվներ
 tools/                ← նկարներ, մակետներ, արխիվներ ստեղծող սցենարներ
 ```
 
-## GitHub Pages-ը միացնել · Включить GitHub Pages
+## Կարճ հասցե՝ GitHub Pages · Короткий адрес: GitHub Pages
+
+Ոչ պարտադիր. եթե ուզում եք **https://borl-yan.github.io/Insta/** հասցեն, միացրեք GitHub Pages-ը (մեկ անգամ, ռեպոզիտորիայի տերը).
+Необязательно: чтобы сайт открывался по адресу выше, включите GitHub Pages (один раз, владелец репозитория):
 
 **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `claude/html-css-final-exam-bee8wd`, folder `/ (root)` → Save.**
-1–2 րոպե հետո կայքը կբացվի **https://borl-yan.github.io/Insta/** հասցեով · Через 1–2 минуты сайт откроется по адресу выше.
+1–2 րոպե հետո կայքը կբացվի այդ հասցեով · Через 1–2 минуты сайт откроется по этому адресу.
