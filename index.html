@@ -42,14 +42,21 @@
     .box { background: white; border-radius: 20px; padding: 32px 36px; margin-top: 24px; }
     .box h2 { font-size: 26px; margin-bottom: 4px; }
     .box > p { color: #64748b; margin-bottom: 20px; }
-    .res { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .res { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
     .res > div { border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; }
     .res h3 { font-size: 18px; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
     .res h3 i { color: #16a34a; }
     .res ul { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
-    .icons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 12px; font-size: 13px; }
-    .icons div { display: flex; align-items: center; gap: 8px; }
-    .icons i { width: 22px; text-align: center; font-size: 16px; color: #1f2937; }
+    .step { font-size: 17px; margin: 22px 0 10px; }
+    .step code { font-size: 14px; }
+    pre { background: #1f2937; color: #e2e8f0; border-radius: 12px; padding: 16px 20px; font: 13px/1.7 Consolas, "DejaVu Sans Mono", monospace; overflow-x: auto; }
+    pre .c { color: #94a3b8; }
+    .icon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .icon-card { display: flex; align-items: center; gap: 16px; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 18px; }
+    .icon-big { width: 54px; height: 54px; flex-shrink: 0; display: flex; justify-content: center; align-items: center;
+                border-radius: 50%; background: #dcfce7; color: #16a34a; font-size: 22px; }
+    .icon-card b { display: block; font-size: 15px; margin-bottom: 4px; }
+    .icon-card b span { font-weight: 400; color: #64748b; }
     .more { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; font-weight: 600; color: #15803d; }
     .more:hover { text-decoration: underline; }
 
@@ -58,7 +65,7 @@
     .foot a:hover { color: #15803d; }
 
     @media (max-width: 900px) {
-      .exam-body, .res { grid-template-columns: 1fr; }
+      .exam-body, .res, .icon-grid { grid-template-columns: 1fr; }
       .top { padding: 30px 26px; }
       .top h1 { font-size: 30px; }
     }
@@ -102,7 +109,7 @@
   <!-- ===== Resources ===== -->
   <section class="box" id="resources">
     <h2>Ռեսուրսներ <span class="ru">· Ресурсы</span></h2>
-    <p>Ինչ տառատեսակներ, հասցեներ և իկոնկաներ են օգտագործված կայքում · Какие шрифты, адреса и иконки использованы на сайте</p>
+    <p>Ինչ տառատեսակներ և արտաքին հասցեներ են օգտագործված կայքում · Какие шрифты и внешние адреса использованы на сайте</p>
 
     <div class="res">
       <div>
@@ -124,24 +131,63 @@
           <li class="ru">Նկարները տեղական SVG են · Картинки — локальные SVG</li>
         </ul>
       </div>
-
-      <div>
-        <h3><i class="fa-solid fa-icons"></i> Իկոնկաներ · Иконки</h3>
-        <div class="icons">
-          <div><i class="fa-solid fa-seedling"></i> seedling</div>
-          <div><i class="fa-solid fa-arrow-right"></i> arrow-right</div>
-          <div><i class="fa-solid fa-cart-plus"></i> cart-plus</div>
-          <div><i class="fa-solid fa-location-dot"></i> location-dot</div>
-          <div><i class="fa-solid fa-phone"></i> phone</div>
-          <div><i class="fa-solid fa-envelope"></i> envelope</div>
-          <div><i class="fa-brands fa-facebook-f"></i> facebook-f</div>
-          <div><i class="fa-brands fa-instagram"></i> instagram</div>
-          <div><i class="fa-brands fa-telegram"></i> telegram</div>
-        </div>
-      </div>
     </div>
 
     <a class="more" href="https://github.com/BorL-Yan/Insta/blob/HEAD/RESOURCES.md"><i class="fa-solid fa-arrow-right"></i> Ամբողջ ցուցակը · Полный список (RESOURCES.md)</a>
+  </section>
+
+  <!-- ===== Icons ===== -->
+  <section class="box" id="icons">
+    <h2>Իկոնկաներ <span class="ru">· Иконки</span></h2>
+    <p>Կայքում օգտագործված իկոնկաները (Font Awesome 6 Free) և դրանց կոդը · Иконки сайта (Font Awesome 6 Free) и их код</p>
+
+    <h3 class="step">1. Միացնել <code>&lt;head&gt;</code>-ում · Подключить в <code>&lt;head&gt;</code></h3>
+<pre><span class="c">&lt;!-- Տառատեսակ · Шрифт (hy) --&gt;</span>
+&lt;link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;700&amp;display=swap" rel="stylesheet"&gt;
+<span class="c">&lt;!-- Տառատեսակ · Шрифт (ru) --&gt;</span>
+&lt;link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"&gt;
+<span class="c">&lt;!-- Իկոնկաներ · Иконки --&gt;</span>
+&lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"&gt;</pre>
+
+    <h3 class="step">2. Իկոնկաները · Иконки</h3>
+    <div class="icon-grid">
+      <div class="icon-card">
+        <span class="icon-big"><i class="fa-solid fa-seedling"></i></span>
+        <div><b>Ծիլ՝ լոգո <span>| Росток — логотип</span></b><code>&lt;i class="fa-solid fa-seedling"&gt;&lt;/i&gt;</code></div>
+      </div>
+      <div class="icon-card">
+        <span class="icon-big"><i class="fa-solid fa-arrow-right"></i></span>
+        <div><b>Սլաք՝ «Պատվիրել» կոճակ <span>| Стрелка — кнопка «Заказать»</span></b><code>&lt;i class="fa-solid fa-arrow-right"&gt;&lt;/i&gt;</code></div>
+      </div>
+      <div class="icon-card">
+        <span class="icon-big"><i class="fa-solid fa-location-dot"></i></span>
+        <div><b>Մարզ <span>| Область</span></b><code>&lt;i class="fa-solid fa-location-dot"&gt;&lt;/i&gt;</code></div>
+      </div>
+      <div class="icon-card">
+        <span class="icon-big"><i class="fa-solid fa-cart-plus"></i></span>
+        <div><b>Ավելացնել զամբյուղ <span>| Добавить в корзину</span></b><code>&lt;i class="fa-solid fa-cart-plus"&gt;&lt;/i&gt;</code></div>
+      </div>
+      <div class="icon-card">
+        <span class="icon-big"><i class="fa-solid fa-phone"></i></span>
+        <div><b>Հեռախոս <span>| Телефон</span></b><code>&lt;i class="fa-solid fa-phone"&gt;&lt;/i&gt;</code></div>
+      </div>
+      <div class="icon-card">
+        <span class="icon-big"><i class="fa-solid fa-envelope"></i></span>
+        <div><b>Էլ. փոստ <span>| Эл. почта</span></b><code>&lt;i class="fa-solid fa-envelope"&gt;&lt;/i&gt;</code></div>
+      </div>
+      <div class="icon-card">
+        <span class="icon-big"><i class="fa-brands fa-facebook-f"></i></span>
+        <div><b>Facebook <span>| Фейсбук</span></b><code>&lt;i class="fa-brands fa-facebook-f"&gt;&lt;/i&gt;</code></div>
+      </div>
+      <div class="icon-card">
+        <span class="icon-big"><i class="fa-brands fa-instagram"></i></span>
+        <div><b>Instagram <span>| Инстаграм</span></b><code>&lt;i class="fa-brands fa-instagram"&gt;&lt;/i&gt;</code></div>
+      </div>
+      <div class="icon-card">
+        <span class="icon-big"><i class="fa-brands fa-telegram"></i></span>
+        <div><b>Telegram <span>| Телеграм</span></b><code>&lt;i class="fa-brands fa-telegram"&gt;&lt;/i&gt;</code></div>
+      </div>
+    </div>
   </section>
 
   <footer class="foot">

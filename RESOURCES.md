@@ -53,7 +53,7 @@ body { font-family: "Noto Sans", sans-serif; }            /* ռուսերեն */
 | `fa-solid fa-envelope` | Էլ. փոստ (footer) |
 | `fa-brands fa-facebook-f` · `fa-instagram` · `fa-telegram` | Սոցցանցերի կոճակները (footer) |
 
-Գլխավոր `index.html` էջում (կայքի մուտքը) լրացուցիչ՝ `fa-eye`, `fa-file-lines`, `fa-download`, `fa-font`, `fa-link`, `fa-icons`, `fa-arrow-right`, `fa-box-archive`, `fa-brands fa-github`։
+Գլխավոր `index.html` էջում (կայքի մուտքը) լրացուցիչ՝ `fa-eye`, `fa-file-lines`, `fa-download`, `fa-font`, `fa-link`, `fa-arrow-right`, `fa-box-archive`, `fa-brands fa-github`։
 
 Բոլոր իկոնկաները Font Awesome-ի **անվճար** (Free) հավաքածուից են։ Լիցենզիա՝ իկոնկաները CC BY 4.0, ֆայլերը SIL OFL 1.1, կոդը MIT։
 
